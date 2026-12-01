@@ -5,7 +5,9 @@ import { initializeApp, cert } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { askHidden as ask } from "./ask-hidden.mjs";
-  rl._writeToOutput = s => { if (s.includes(q)) rl.output.write(s); };   // ẩn ký tự gõ vào
+const sa = process.env.FIREBASE_SERVICE_ACCOUNT_JSON, projectId = process.env.FIREBASE_PROJECT_ID;
+const user = process.env.TEACHER_USER, name = process.env.TEACHER_NAME;
+let pw = process.env.TEACHER_PASSWORD;
 if (sa && projectId && user && name && !pw) {
   pw = await ask("Mật khẩu mới (ít nhất 10 ký tự): ");
   if (pw !== await ask("Gõ lại mật khẩu: ")) { console.error("Hai lần gõ không giống nhau. Chạy lại lệnh."); process.exit(1); }
