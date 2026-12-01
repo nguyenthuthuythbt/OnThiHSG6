@@ -33,7 +33,12 @@
 
   const INSVI = {"Choose the best meaning.": "Chọn nghĩa đúng nhất.", "Choose the correct form of the verb.": "Chọn dạng đúng của động từ.", "Choose the sentence with the same meaning.": "Chọn câu có cùng nghĩa.", "Choose the word whose underlined ending “-s/ -es” is pronounced differently from the others.": "Chọn từ có đuôi -s/-es (gạch chân) đọc KHÁC các từ còn lại.", "Choose the word whose –ed ending is pronounced differently from the other three in each group.": "Trong mỗi nhóm, chọn từ có đuôi -ed đọc KHÁC ba từ còn lại.", "Circle the correct verb form.": "Chọn dạng đúng của động từ.", "Complete the passage with the correct form of the verbs in brackets.": "Điền động từ trong ngoặc ở dạng đúng.", "Complete the sentences using the correct form of used to / be used to / get used to and the verbs in brackets.": "Điền used to / be used to / get used to và động từ trong ngoặc ở dạng đúng.", "Complete the story using the correct form of used to / be used to / get used to and the verbs in brackets.": "Điền used to / be used to / get used to và động từ trong ngoặc ở dạng đúng.", "Each sentence below has ONE mistake. Underline and correct it.": "Mỗi câu có MỘT lỗi sai. Gạch chân từ sai và sửa lại.", "Find the mistake and correct it.": "Tìm lỗi sai và sửa lại.", "Give the correct form of the verbs in brackets using the past continuous or the past simple. Then identify the use of the past continuous.": "Chia động từ ở quá khứ tiếp diễn hoặc quá khứ đơn, rồi chọn cách dùng của quá khứ tiếp diễn.", "Match each sentence (1 – 10) with its meaning (A – C).": "Ghép mỗi câu (1–10) với nghĩa của nó (A–C).", "Put the verbs in brackets into the correct form of the past simple.": "Chia động từ trong ngoặc ở thì quá khứ đơn.", "Put the verbs in brackets into the correct form of the present continuous or the present simple.": "Chia động từ trong ngoặc ở hiện tại tiếp diễn hoặc hiện tại đơn.", "Put the verbs in brackets into the present simple or the present continuous.": "Chia động từ trong ngoặc ở hiện tại đơn hoặc hiện tại tiếp diễn.", "Read the diary entry of Toby, a boy living on Mars in the year 2050. Then, read the statements below and write T (True) or F (False).": "Đọc nhật ký của Toby, rồi chọn T (đúng) hoặc F (sai) cho các câu.", "Rewrite the sentences using used to / be used to / get used to.": "Viết lại câu bằng used to / be used to / get used to.", "There is one incorrect simple past verb form in each sentence or pair of sentences. Underline and correct the incorrect verb form.": "Mỗi câu có một động từ quá khứ đơn sai. Gạch chân và sửa lại.", "Write the base form of the verbs. Write R for a regular verb. Write I for an irregular verb. Write B for the verb be.": "Viết dạng gốc của động từ. R = có quy tắc, I = bất quy tắc, B = động từ be."};
 
-  window.KIDS = function (spec) {
+  /* 🔒 Ôn tập (r1–r5) và Đề (d1–d5) chỉ dành cho tài khoản cô Thủy cấp; Unit 1–15 mở tự do */
+  const LOCKED = /\/(r[1-5]|d[1-5])(s\d+|test)\.html$/.test(location.pathname);
+  function lockScreen() {
+    document.body.innerHTML = '<div style="max-width:560px;margin:12vh auto;padding:0 20px;text-align:center;color:#fff;font-family:inherit"><div style="font-size:72px">🔒</div><h1 style="font-size:34px;margin:8px 0">Locked · Đã khóa</h1><p style="font-size:20px;line-height:1.5;color:#dbe8ff">This part is for students with an account from Ms Thuy.<br>Phần này dành cho học sinh có tài khoản do cô Thủy cấp.</p><p style="margin-top:26px"><a href="/app" style="display:inline-block;background:#ffc83d;color:#06235f;font-weight:900;font-size:22px;border-radius:99px;padding:12px 34px;text-decoration:none">Log in · Đăng nhập</a></p><p style="margin-top:14px"><a href="/web/index.html" style="color:#ffc83d;font-size:18px">← Back to home · Về trang chủ</a></p></div>';
+  }
+  const KIDS_RUN = function (spec) {
     const PAL = [["#13a9bd", "#0b7c8d", "#d9f5f8", "#fff"], ["#f07f13", "#b35a05", "#ffe9d2", "#fff"], ["#c2278a", "#8f1a65", "#fbe0f1", "#fff"], ["#6c2fa0", "#4d1f78", "#eadcf7", "#fff"], ["#2f9e4f", "#1f7338", "#dcf4e2", "#fff"], ["#1f7ed6", "#1559a0", "#dcebfb", "#fff"], ["#e0302b", "#a61f1b", "#fde0df", "#fff"], ["#f6b81a", "#b98100", "#fff3cf", "#3a2500"]];
     const pal = PAL[(spec.accent == null ? 0 : spec.accent) % PAL.length], rs = document.documentElement.style;
     rs.setProperty("--p", pal[0]); rs.setProperty("--pd", pal[1]); rs.setProperty("--pl", pal[2]); rs.setProperty("--pt", pal[3]);
@@ -224,5 +229,9 @@
 
     go(0);
     if (window.__bridgePostReady) window.__bridgePostReady();
+  };
+  window.KIDS = function (spec) {
+    if (!LOCKED) return KIDS_RUN(spec);
+    fetch("/api/me", { credentials: "same-origin" }).then(r => (r.ok ? KIDS_RUN(spec) : lockScreen())).catch(lockScreen);
   };
 })();
