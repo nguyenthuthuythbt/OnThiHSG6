@@ -118,7 +118,7 @@ function deleteClass(c) {
 /* ============ Khung chung ============ */
 /* Màu nhấn riêng cho từng mục của giáo viên (c: màu trang trí, d: nền nút, ink: chữ trên nút, s: nền nhạt). Học sinh giữ giao diện cũ. */
 const SEC = {
-  "#/t": { c: "#10AA82", d: "#0B8B68", ink: "#fff", s: "#DDF6EE" },
+  "#/t": { c: "#0C3DAE", d: "#08308E", ink: "#fff", s: "#DCE4F7" },
   "#/t/assign": { c: "#F5A800", d: "#FFD646", ink: "#3B2A00", s: "#FFF1C2" },
   "#/t/lessons": { c: "#3B82F6", d: "#2563EB", ink: "#fff", s: "#E3EEFF" },
   "#/t/grading": { c: "#F0624D", d: "#D64532", ink: "#fff", s: "#FFE6E1" },
@@ -133,7 +133,7 @@ function shell(active, body) {
   if (teacher) for (const [k, v] of Object.entries({ "--ac": sc.c, "--ac-d": sc.d, "--ac-ink": sc.ink, "--ac-s": sc.s })) document.body.style.setProperty(k, v);
   $app.replaceChildren(
     h("div", { class: "top" }, h("a", { href: "/", style: "color:inherit;text-decoration:none" }, h("b", null, "Ms Thuy's English Class")), ...nav.map(([href, t]) => h("a", { href, class: active === href ? "on" : "", style: teacher && SEC[href] ? "--c:" + SEC[href].c : null }, t)), h("span", { class: "sp" }),
-      h("span", { class: "mu", style: "color:#bfeedd" }, ME.displayName), ME.role === "student" ? h("button", { onclick: changeMyPassword }, "Change password") : null, h("button", { onclick: async () => { await api("POST", "/api/logout"); ME = null; document.body.className = ""; route(); } }, "Log out")),
+      h("span", { class: "mu", style: "color:#BECDEF" }, ME.displayName), ME.role === "student" ? h("button", { onclick: changeMyPassword }, "Change password") : null, h("button", { onclick: async () => { await api("POST", "/api/logout"); ME = null; document.body.className = ""; route(); } }, "Log out")),
     h("div", { class: "wrap" }, body));
 }
 const loading = () => h("p", { class: "empty" }, "Loading…");

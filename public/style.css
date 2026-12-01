@@ -1,18 +1,18 @@
-:root{--g9:#05382b;--g8:#0a5240;--g6:#17936f;--g4:#6ee7b7;--g1:#e7f8f0;--bg:#f4faf7;--tx:#10281f;--mu:#5b7a6e;--bd:#d3e8df;--ok:#16a34a;--wa:#d97706;--er:#dc2626;--r:16px}
+:root{--g9:#031a5c;--g8:#0a3fa8;--g6:#0a63e0;--g4:#7ec8ff;--g1:#e3efff;--bg:#e9f1ff;--tx:#10264f;--mu:#5a6c8f;--bd:#c9dcf5;--ok:#16a34a;--wa:#d97706;--er:#dc2626;--r:16px}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
 button,input,select,textarea{font:inherit}
 a{color:var(--g8)}
 .top{background:var(--g9);color:#fff;display:flex;gap:6px;align-items:center;padding:8px 14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 .top b{font-size:18px;margin-right:10px}
-.top a,.top button{color:#d9fbea;text-decoration:none;padding:8px 12px;border-radius:10px;border:0;background:none;cursor:pointer;min-height:40px}
+.top a,.top button{color:#D8E3FC;text-decoration:none;padding:8px 12px;border-radius:10px;border:0;background:none;cursor:pointer;min-height:40px}
 .top a.on{background:var(--g6);color:#fff;font-weight:700}
 .top .sp{flex:1}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
-.hero{background:#02130f;border-radius:var(--r);overflow:hidden;display:flex;justify-content:center}
+.hero{background:#020713;border-radius:var(--r);overflow:hidden;display:flex;justify-content:center}
 .hero img{display:block;width:100%;max-width:1100px;height:auto;max-height:62vh;object-fit:contain}
 h1{font-size:26px;margin:18px 0 6px}h2{font-size:21px;margin:26px 0 10px}h3{margin:0 0 6px;font-size:18px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(5,56,43,.05)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(4,20,57,.05)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--g6);background:var(--g6);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
@@ -47,7 +47,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{b
 
 /* Kho riêng: danh sách gộp theo lớp và nhóm, thu gọn được */
 .vault{display:flex;flex-direction:column;gap:10px}
-.vgrade{background:#fff;border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 2px 8px rgba(5,56,43,.05)}
+.vgrade{background:#fff;border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 2px 8px rgba(4,20,57,.05)}
 .vgrade>summary{cursor:pointer;padding:12px 16px;font-size:18px;display:flex;gap:10px;align-items:center;list-style:none}
 .vgrade>summary::before{content:"▸";color:var(--g8)}.vgrade[open]>summary::before{content:"▾"}
 .vgrp{margin:0 12px 8px;border-top:1px solid var(--bd)}
@@ -58,10 +58,10 @@ table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{b
 .vrow .chip{margin:0}
 
 /* ===== Giao diện GIÁO VIÊN: nền xanh ngọc ĐẬM, thẻ kem, màu nhấn đậm riêng từng mục (học sinh không bị ảnh hưởng) ===== */
-body.teacher{--ac:#10AA82;--ac-d:#0B8B68;--ac-ink:#fff;--ac-s:#DDF6EE;color:#FFF7E1;background:radial-gradient(1200px 500px at 50% -120px,#0C6B52 0,rgba(12,107,82,0) 70%),#05382B}
-body.teacher .top{background:linear-gradient(100deg,#021F18,#043026);border-bottom:3px solid #FFD646;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+body.teacher{--ac:#0a63e0;--ac-d:#0848b0;--ac-ink:#fff;--ac-s:#e0eeff;color:#EAF4FF;background:radial-gradient(700px 480px at 8% 6%,rgba(24,196,242,.30),transparent 70%),radial-gradient(800px 560px at 96% 40%,rgba(10,99,224,.45),transparent 70%),linear-gradient(180deg,#05297f 0%,#031a5c 55%,#021240 100%);background-attachment:fixed}
+body.teacher .top{background:linear-gradient(100deg,#021240,#05297f);border-bottom:3px solid #FFD646;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 body.teacher .top b{color:#FFD646;letter-spacing:.2px}
-body.teacher .top a{display:inline-flex;align-items:center;gap:7px;color:#e9fff6;font-weight:600}
+body.teacher .top a{display:inline-flex;align-items:center;gap:7px;color:#E9F0FF;font-weight:600}
 body.teacher .top a[style]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.3)}
 body.teacher .top a:hover{background:rgba(255,255,255,.12)}
 body.teacher .top a.on{background:var(--c,var(--ac));color:#fff;box-shadow:0 2px 0 #FFD646}
@@ -71,7 +71,7 @@ body.teacher .top button:hover{background:rgba(255,255,255,.12)}
 body.teacher .wrap a:not(.btn){color:#FFD646}
 body.teacher h1{font-size:28px;color:#fff;padding:8px 0 8px 14px;border-left:8px solid #FFD646;border-radius:4px;background:linear-gradient(90deg,var(--ac-d),rgba(0,0,0,0) 78%)}
 body.teacher h2{color:#FFD646;display:flex;align-items:center;gap:8px}body.teacher h2::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--ac)}
-body.teacher .mu,body.teacher label,body.teacher .empty{color:#CDEFE0}
+body.teacher .mu,body.teacher label,body.teacher .empty{color:#CCD7F0}
 body.teacher .card,body.teacher .stat,body.teacher .tw,body.teacher table,body.teacher .vgrade,body.teacher .modal>div{color:var(--tx)}
 body.teacher .card .mu,body.teacher .vgrade .mu,body.teacher .tw .mu,body.teacher .modal .mu,body.teacher .card label,body.teacher .modal label,body.teacher .card .empty,body.teacher .tw .empty{color:var(--mu)}
 body.teacher .card a:not(.btn),body.teacher .tw a:not(.btn),body.teacher .vgrade a:not(.btn),body.teacher .modal a:not(.btn){color:var(--g8)}
@@ -79,7 +79,7 @@ body.teacher .card{background:#FFFBEF;border:0;border-top:6px solid var(--ac);bo
 body.teacher .card:hover{box-shadow:0 12px 28px rgba(0,0,0,.45);transition:box-shadow .2s}
 body.teacher .btn{background:var(--ac-d);border-color:var(--ac-d);color:var(--ac-ink)}
 body.teacher .btn:hover{filter:brightness(.9)}
-body.teacher .btn.sec{background:#FFFBEF;color:#043026;border-color:var(--ac)}
+body.teacher .btn.sec{background:#FFFBEF;color:#031131;border-color:var(--ac)}
 body.teacher .btn.sec:hover{background:#fff;filter:none}
 body.teacher .btn.danger{background:#FFFBEF;color:#B91C1C;border-color:#DC2626}
 body.teacher .chip{background:var(--ac-d);color:var(--ac-ink)}
@@ -99,39 +99,39 @@ body.teacher .vgrade>summary,body.teacher .vgrp>summary{color:var(--tx)}
 body.teacher .vgrade>summary::before,body.teacher .vgrp>summary::before{color:var(--ac-d)}
 body.teacher .vgrp{border-top-color:#E4D9B8}
 body.teacher .vgrp>summary:hover{background:#FFF1C2;border-radius:8px}
-body.teacher .bar{background:#0B3A2D}body.teacher .bar i{background:#FFD646}
+body.teacher .bar{background:#0A193B}body.teacher .bar i{background:#FFD646}
 body.teacher .save.s,body.teacher .save.ok,body.teacher .save.bad{color:var(--tx)}
 
 /* ===== Giao diện HỌC SINH: cùng phong cách với trang web (xanh ngọc đậm + vàng cam, chữ tròn) ===== */
-body:not(.teacher){font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:#2B2A1F;background:radial-gradient(900px 420px at 10% -80px,rgba(255,176,59,.35),rgba(255,176,59,0) 70%),radial-gradient(800px 400px at 95% 10%,rgba(23,147,111,.22),rgba(23,147,111,0) 70%),#FFF6E0}
-body:not(.teacher) .top{background:linear-gradient(100deg,#021F18,#043026);border-bottom:4px solid #FFB43B;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+body:not(.teacher){font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:#2B2A1F;background:radial-gradient(900px 420px at 10% -80px,rgba(255,176,59,.35),rgba(255,176,59,0) 70%),radial-gradient(800px 400px at 95% 10%,rgba(20,59,150,.22),rgba(20,59,150,0) 70%),#FFF6E0}
+body:not(.teacher) .top{background:linear-gradient(100deg,#010A20,#031131);border-bottom:4px solid #FFB43B;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 body:not(.teacher) .top b{font-family:"Baloo 2","Fredoka",sans-serif;font-size:24px;color:#FFD646}
 body:not(.teacher) .top a,body:not(.teacher) .top button{font-family:"Fredoka","Baloo 2",sans-serif;font-size:18px;font-weight:600;color:#fff;border-radius:99px;padding:8px 16px}
 body:not(.teacher) .top a:hover,body:not(.teacher) .top button:hover{background:rgba(255,255,255,.14)}
 body:not(.teacher) .top a.on{background:linear-gradient(180deg,#FFC94D,#F5A800);color:#3B2A00}
-body:not(.teacher) h1,body:not(.teacher) h2,body:not(.teacher) h3{font-family:"Baloo 2","Fredoka",sans-serif;color:#0A5240}
+body:not(.teacher) h1,body:not(.teacher) h2,body:not(.teacher) h3{font-family:"Baloo 2","Fredoka",sans-serif;color:#081F54}
 body:not(.teacher) h1{font-size:34px}body:not(.teacher) h2{font-size:26px;color:#C2570C}
-body:not(.teacher) .hero{background:none;border-radius:20px;box-shadow:0 8px 24px rgba(5,56,43,.25)}
+body:not(.teacher) .hero{background:none;border-radius:20px;box-shadow:0 8px 24px rgba(4,20,57,.25)}
 body:not(.teacher) .card{border:0;border-top:7px solid #FFB43B;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(120,80,0,.14);transition:transform .15s,box-shadow .15s}
-body:not(.teacher) .card:nth-child(3n+2){border-top-color:#17936F}body:not(.teacher) .card:nth-child(3n){border-top-color:#F0624D}
+body:not(.teacher) .card:nth-child(3n+2){border-top-color:#143B96}body:not(.teacher) .card:nth-child(3n){border-top-color:#F0624D}
 body:not(.teacher) .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(120,80,0,.2)}
 body:not(.teacher) .card h3{font-size:22px}
 body:not(.teacher) .btn{font-family:"Fredoka","Baloo 2",sans-serif;font-size:18px;border-radius:99px;border:0;background:linear-gradient(180deg,#FFC94D,#F5A800);color:#3B2A00;box-shadow:0 4px 0 #C98300}
 body:not(.teacher) .btn:hover{filter:brightness(1.06)}body:not(.teacher) .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #C98300}
-body:not(.teacher) .btn.sec{background:#fff;color:#0A5240;box-shadow:0 4px 0 #BFD9CE;border:2px solid #BFD9CE}
+body:not(.teacher) .btn.sec{background:#fff;color:#081F54;box-shadow:0 4px 0 #BEC7DA;border:2px solid #BEC7DA}
 body:not(.teacher) .btn[disabled]{box-shadow:none}
-body:not(.teacher) .chip{background:#DDF6EE;color:#0A5240;font-weight:800}
+body:not(.teacher) .chip{background:#DCE4F7;color:#081F54;font-weight:800}
 body:not(.teacher) .chip.ok{background:#16A34A;color:#fff}body:not(.teacher) .chip.warn{background:#FFB43B;color:#3B2A00}body:not(.teacher) .chip.bad{background:#F0624D;color:#fff}
 body:not(.teacher) .tile{text-align:center}
 body:not(.teacher) .q{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px rgba(120,80,0,.12)}
-body:not(.teacher) .q .qt{font-family:"Baloo 2",sans-serif;font-size:24px;color:#0A5240}
+body:not(.teacher) .q .qt{font-family:"Baloo 2",sans-serif;font-size:24px;color:#081F54}
 body:not(.teacher) .opt{font-family:"Nunito",sans-serif;font-size:19px;font-weight:700;border:3px solid #F3E2B8;border-radius:18px;background:#FFFDF6;transition:transform .1s}
 body:not(.teacher) .opt:hover{border-color:#FFB43B;transform:translateY(-1px)}
 body:not(.teacher) .opt.sel{border-color:#F5A800;background:#FFF1C2}
 body:not(.teacher) .opt.right{border-color:#16A34A;background:#DCFCE7}body:not(.teacher) .opt.wrong{border-color:#F0624D;background:#FFE6E1}
 body:not(.teacher) .bar{height:14px;background:#F3E2B8}body:not(.teacher) .bar i{background:linear-gradient(90deg,#FFB43B,#F0624D)}
 body:not(.teacher) .tabs button{font-family:"Fredoka",sans-serif;font-size:17px;border:3px solid #F3E2B8;background:#fff}
-body:not(.teacher) .tabs button.on{background:#0A5240;border-color:#0A5240}
+body:not(.teacher) .tabs button.on{background:#081F54;border-color:#081F54}
 body:not(.teacher) input,body:not(.teacher) select,body:not(.teacher) textarea{border:3px solid #F3E2B8;border-radius:16px}
 body:not(.teacher) .form{border-top-color:#FFB43B}
 body:not(.teacher) .empty,body:not(.teacher) .mu{color:#6B5B34}
