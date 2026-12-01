@@ -191,3 +191,7 @@ select.menu{max-width:100%}
 .top .badge{font-size:clamp(16px,2.5vw,24px);padding:3px 16px}
 .top .ttl{font-size:clamp(17px,2.6vw,25px)}
 @media(max-width:560px){.top .ttl{font-size:19px}.top .badge{font-size:18px}}
+/* cỡ chữ cô chọn: Stage 20px, tên bài 26px */
+.top .badge{font-size:20px}
+.top .ttl{font-size:26px}
+@media(max-width:560px){.top .badge{font-size:18px}.top .ttl{font-size:21px}}
