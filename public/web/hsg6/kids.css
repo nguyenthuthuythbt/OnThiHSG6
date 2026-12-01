@@ -195,3 +195,4 @@ select.menu{max-width:100%}
 .top .badge{font-size:20px}
 .top .ttl{font-size:26px}
 @media(max-width:560px){.top .badge{font-size:18px}.top .ttl{font-size:21px}}
+@media(max-width:560px){.top .badge{font-size:20px}.top .ttl{font-size:26px}}
