@@ -187,3 +187,7 @@ select.menu{max-width:100%}
 .top .ttl{font-size:clamp(20px,3.3vw,31px);line-height:1.15;padding:6px 14px}
 .top .stars,.top .mute{align-self:end}
 @media(max-width:560px){.top{grid-template-rows:auto auto auto}.top .ttl{font-size:22px}.top .stars,.top .mute{align-self:center}}
+/* cân đối: Stage to hơn một chút, tên bài nhỏ lại một chút */
+.top .badge{font-size:clamp(16px,2.5vw,24px);padding:3px 16px}
+.top .ttl{font-size:clamp(17px,2.6vw,25px)}
+@media(max-width:560px){.top .ttl{font-size:19px}.top .badge{font-size:18px}}
