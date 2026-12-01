@@ -150,3 +150,5 @@ select.menu{max-width:100%}
 .rb.wide.on{background:#fff4c2;border-color:#f59f00;color:#1b1b1b}
 .rb.wide.good{background:#e5f9ee;border-color:var(--ok);color:#12602f}.rb.wide.bad{background:#ffe9ee;border-color:var(--bad);color:#8a1c33}
 @media(max-width:560px){.rad.big{grid-template-columns:1fr}}
+.rad.inl{display:inline-flex;flex-wrap:wrap;gap:8px;margin:4px 6px;vertical-align:middle}
+.rad.inl .rb.wide{font-size:18px;min-height:40px;padding:5px 12px}
