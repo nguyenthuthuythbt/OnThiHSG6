@@ -3,7 +3,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:"Arial Rounded MT Bold","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:21px;line-height:1.55;min-height:100vh;
- background:radial-gradient(700px 480px at 8% 6%,rgba(24,196,242,.30),transparent 70%),radial-gradient(800px 560px at 96% 40%,rgba(10,99,224,.45),transparent 70%),linear-gradient(rgba(5,41,127,.90),rgba(2,18,64,.94)),url(owl-bg.jpg?v=1) center/cover;background-attachment:fixed;overflow-x:hidden}
+ background:radial-gradient(700px 480px at 8% 6%,rgba(24,196,242,.30),transparent 70%),radial-gradient(800px 560px at 96% 40%,rgba(10,99,224,.45),transparent 70%),linear-gradient(rgba(5,41,127,.72),rgba(2,18,64,.82)),url(owl-bg.jpg?v=2) center/cover;background-attachment:fixed;overflow-x:hidden}
 .bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .bg i{position:absolute;font-style:normal;font-size:38px;opacity:.85;text-shadow:0 0 12px rgba(255,214,90,.7);animation:fl 9s ease-in-out infinite}
 @keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
