@@ -46,7 +46,7 @@
     document.body.prepend(el("div", { class: "bg" }, ["☀️", "🏠", "🌳", "🍂", "⭐", "🎈", "🌈"].map((e, i) => el("i", { style: `left:${8 + i * 14}%;top:${10 + (i * 37) % 70}%;animation-delay:${i * .8}s` }, e))));
     const starEl = el("span", { class: "stars" }, "⭐ 0"), muteB = el("button", { class: "mute", title: "Sound", onclick: () => { muted = !muted; try { localStorage.setItem("k_mute", muted ? "1" : "0"); } catch (e) {} muteB.textContent = muted ? "🔇" : "🔊"; } }, muted ? "🔇" : "🔊");
     const barIn = el("b"), bar = el("div", { class: "bar" }, barIn);
-    const owl = el("div", { class: "owl", title: "Tap me!", onclick: () => speak(say.textContent.split(" · ")[0]) }, "🦉"), say = el("div", { class: "say" });
+    const owl = el("div", { class: "owl", title: "Tap me!", onclick: () => speak(say.textContent.split(" · ")[0]) }, el("img", { src: "owl-mid.jpg?v=1", alt: "Owl · Cú", width: 72, height: 72 })), say = el("div", { class: "say" });
     const stage = el("div"), status = el("div", { class: "st" });
     const next = el("button", { class: "btn go", onclick: () => go(idx + 1) }, "Next ➜"), foot = el("div", { class: "foot" }, status, next);
     app.append(el("div", { class: "top" }, el("span", { class: "badge" }, spec.badge), el("span", { class: "ttl" }, spec.title), starEl, muteB), bar, el("div", { class: "mas" }, owl, say), stage);
