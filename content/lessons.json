@@ -1,0 +1,146 @@
+{
+ "lessons": [
+  {
+   "title": "1.1 Match: Which use?",
+   "kind": "match",
+   "grade": 5,
+   "book": "Ôn thi HSG vào lớp 6",
+   "unit": "Unit 1: Present Simple and Present Continuous",
+   "lessonName": "Match game",
+   "skills": [
+    "grammar"
+   ],
+   "level": "A2",
+   "content": {
+    "pairs": [
+     {
+      "a": "My father works as a doctor.",
+      "b": "Permanent (việc lâu dài)"
+     },
+     {
+      "a": "My mother prepares breakfast every day.",
+      "b": "Habit (thói quen)"
+     },
+     {
+      "a": "Plants need sunlight to grow.",
+      "b": "Fact (sự thật hiển nhiên)"
+     },
+     {
+      "a": "The train leaves at 6:30 a.m.",
+      "b": "Timetable (lịch trình)"
+     },
+     {
+      "a": "She is looking for a better job.",
+      "b": "Now (đang xảy ra)"
+     },
+     {
+      "a": "We are staying in a tent at present.",
+      "b": "Temporary (tạm thời)"
+     },
+     {
+      "a": "The Browns are visiting us tonight.",
+      "b": "Plan (kế hoạch đã sắp xếp)"
+     },
+     {
+      "a": "His English is getting better.",
+      "b": "Changing (đang thay đổi dần)"
+     },
+     {
+      "a": "She's always interrupting me!",
+      "b": "Annoying (hay làm phiền, khó chịu)"
+     }
+    ]
+   }
+  },
+  {
+   "title": "1.2 Match: Sarah's week",
+   "kind": "match",
+   "grade": 5,
+   "book": "Ôn thi HSG vào lớp 6",
+   "unit": "Unit 1: Present Simple and Present Continuous",
+   "lessonName": "Match game",
+   "skills": [
+    "grammar",
+    "vocabulary"
+   ],
+   "level": "A2",
+   "content": {
+    "pairs": [
+     {
+      "a": "go to school (Mon–Sat)",
+      "b": "usually"
+     },
+     {
+      "a": "have breakfast (every day)",
+      "b": "always"
+     },
+     {
+      "a": "help her mom with housework (Mon–Fri)",
+      "b": "often"
+     },
+     {
+      "a": "play sports with her friends (Wed, Sat)",
+      "b": "sometimes"
+     },
+     {
+      "a": "eat out with her parents (Sun only)",
+      "b": "rarely / seldom"
+     },
+     {
+      "a": "play online games (no day)",
+      "b": "never"
+     }
+    ]
+   }
+  },
+  {
+   "title": "1.3 Match: Same verb, two meanings",
+   "kind": "match",
+   "grade": 5,
+   "book": "Ôn thi HSG vào lớp 6",
+   "unit": "Unit 1: Present Simple and Present Continuous",
+   "lessonName": "Match game",
+   "skills": [
+    "grammar",
+    "vocabulary"
+   ],
+   "level": "A2",
+   "content": {
+    "pairs": [
+     {
+      "a": "I **think** he's Italian.",
+      "b": "**think** = believe (tin rằng)"
+     },
+     {
+      "a": "Tom is **thinking** of moving house.",
+      "b": "**thinking** = considering (đang cân nhắc)"
+     },
+     {
+      "a": "Katie **looks** happy.",
+      "b": "**looks** = seems (trông có vẻ)"
+     },
+     {
+      "a": "They are **looking** at the paintings.",
+      "b": "**looking** at = nhìn ngắm"
+     },
+     {
+      "a": "Sam is **seeing** his friends tonight.",
+      "b": "**seeing** = meeting (gặp gỡ)"
+     },
+     {
+      "a": "Derek **has** a new car.",
+      "b": "**has** = owns (có, sở hữu)"
+     },
+     {
+      "a": "We are **having** dinner at 8.",
+      "b": "**having** dinner = eating (đang ăn)"
+     },
+     {
+      "a": "Paul is **tasting** the soup.",
+      "b": "**tasting** = trying (nếm thử)"
+     }
+    ]
+   }
+  }
+ ]
+}

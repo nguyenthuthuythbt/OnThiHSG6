@@ -1,0 +1,41 @@
+{
+ "unit": "Review Units 1, 2, 3",
+ "lessons": [
+  [
+   "r1s1.html",
+   "Review 1–3 – Stage 1 · Circle the correct form",
+   "Stage 1",
+   "grammar"
+  ],
+  [
+   "r1s2.html",
+   "Review 1–3 – Stage 2 · Fill the gaps: letter & past tenses",
+   "Stage 2",
+   "grammar"
+  ],
+  [
+   "r1s3.html",
+   "Review 1–3 – Stage 3 · Dialogues & Elena's story",
+   "Stage 3",
+   "grammar"
+  ],
+  [
+   "r1s4.html",
+   "Review 1–3 – Stage 4 · Mixed tenses & find the mistake",
+   "Stage 4",
+   "grammar"
+  ],
+  [
+   "r1s5.html",
+   "Review 1–3 – Stage 5 · Rewrite with used to",
+   "Stage 5",
+   "grammar"
+  ],
+  [
+   "r1test.html",
+   "Review 1–3 – Unit Test · Review 1–3 Test",
+   "Unit Test",
+   "grammar"
+  ]
+ ]
+}

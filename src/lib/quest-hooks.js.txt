@@ -1,0 +1,30 @@
+
+/* ===== Speaking / Writing Quest ↔ Tiếng Anh cùng cô Thủy: nối điểm vào web (chỉ chạy khi trang được mở TRONG web) ===== */
+(function () {
+  if (!window.__bridgeEmbedded) return;
+  var $q = function (s) { return document.querySelector(s); };
+  var note = document.createElement('div'); note.className = 'status'; note.style.cssText = 'margin:8px 0;font-weight:700';
+  function mount() { var a = $q('#sheetSt') || $q('#resultView') || document.body; (a.parentNode || document.body).insertBefore(note, a.nextSibling); }
+  window.__bridgeInit = function (st) {
+    var n = $q('#inName') || $q('#sname'), c = $q('#inClass') || $q('#scls'), g = $q('#grade');
+    if (n) { n.value = String(st.displayName || ''); n.readOnly = true; }
+    if (c) { c.value = String(st.className || ''); c.readOnly = true; }
+    if (g && st.className) { var d = String(st.className).match(/\d/); if (d) g.value = d[0]; }
+    if (typeof window.__questReady === 'function') window.__questReady(st);
+  };
+  window.__bridgePostReady();
+  if (typeof window.sendScore === 'function' && typeof window.payloadOf === 'function') {            // Speaking Quest
+    var orig = window.sendScore;
+    window.sendScore = function (rep, manual) {
+      try { if (!manual) { var p = window.payloadOf(rep); mount(); window.__bridgeSend({ taskId: 'speak', level: String(rep.level || ''), score: Number(rep.score10) || 0, max: 10, seconds: Number(rep.duration) || 0, answers: String(p.transcript || '') }, note); } } catch (e) {}
+      return orig.apply(this, arguments);
+    };
+  }
+  if (typeof window.showResult === 'function' && typeof window.markText === 'function') {           // Writing Quest
+    var o2 = window.showResult;
+    window.showResult = function (r, payload) {
+      o2.apply(this, arguments);
+      try { if (r && r.status === 'graded') { mount(); window.__bridgeSend({ taskId: 'write', level: String(r.cefr || ''), score: Number(r.score) || 0, max: Number(r.max_score) || 10, seconds: 0, answers: String(r.transcript || '').slice(0, 1500) }, note); } } catch (e) {}
+    };
+  }
+})();

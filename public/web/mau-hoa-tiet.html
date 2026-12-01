@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Background patterns</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+.wrapx{width:min(1100px,100% - 32px);margin:30px auto 60px}
+h1{font-size:2.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.p{font:inherit;color:#fff;text-align:left;cursor:pointer;border:2px solid rgba(120,255,200,.25);border-radius:22px;padding:12px;background:rgba(255,255,255,.05);position:relative}
+.p:hover{border-color:var(--gold)}.p[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 22px rgba(255,214,70,.45)}
+.sw{height:150px;border-radius:14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.15);background:var(--pat) 0 0/var(--psz) var(--psz) repeat,linear-gradient(160deg,#0a4a38,#043026)}
+.sw[data-pattern=none]{background:linear-gradient(160deg,#0a4a38,#043026)}
+.p b{display:block;font-family:var(--display);font-size:1.5rem}.p span{color:var(--muted)}
+.p i{position:absolute;right:14px;top:14px;background:var(--gold);color:#043026;font-style:normal;font-weight:800;border-radius:999px;padding:3px 10px;font-size:.8rem}
+.tip{margin-top:22px;background:rgba(255,214,70,.12);border:1px dashed rgba(255,214,70,.5);border-radius:18px;padding:16px 20px;font-size:1.15rem}
+.sw[data-pattern=doodle]{--pat:var(--pat-doodle);--psz:var(--sz-doodle)}.sw[data-pattern=sparkle]{--pat:var(--pat-sparkle);--psz:var(--sz-sparkle)}.sw[data-pattern=waves]{--pat:var(--pat-waves);--psz:var(--sz-waves)}.sw[data-pattern=bubbles]{--pat:var(--pat-bubbles);--psz:var(--sz-bubbles)}.sw[data-pattern=dots]{--pat:var(--pat-dots);--psz:var(--sz-dots)}.sw[data-pattern=plus]{--pat:var(--pat-plus);--psz:var(--sz-plus)}.sw{opacity:1;filter:saturate(1.2) brightness(1.5)}</style></head><body>
+<div class="wrapx"><h1>Pick a background pattern</h1>
+<p class="lead">Click a card to preview it on this whole page. Tell the pattern name (for example <b>waves</b>) and it will be applied to every page.</p>
+<div class="grid"><button class="p" data-p="watercolor"><div class="sw" data-pattern="watercolor"></div><b>watercolor</b><span>Soft watercolor clouds in teal, green and lime</span><i>current</i></button><button class="p" data-p="doodle"><div class="sw" data-pattern="doodle"></div><b>doodle</b><span>English doodles: Aa, Hi!, speech bubble, stars</span></button><button class="p" data-p="sparkle"><div class="sw" data-pattern="sparkle"></div><b>sparkle</b><span>Sparkles: tiny gold, mint and coral stars</span></button><button class="p" data-p="waves"><div class="sw" data-pattern="waves"></div><b>waves</b><span>Sound waves: soft wavy lines, like a voice</span></button><button class="p" data-p="bubbles"><div class="sw" data-pattern="bubbles"></div><b>bubbles</b><span>Bubbles: circles of different sizes</span></button><button class="p" data-p="dots"><div class="sw" data-pattern="dots"></div><b>dots</b><span>Polka dots: small even dots, the quietest</span></button><button class="p" data-p="plus"><div class="sw" data-pattern="plus"></div><b>plus</b><span>Tiny plus signs: modern and clean</span></button><button class="p" data-p="none"><div class="sw" data-pattern="none"></div><b>none</b><span>No pattern: plain background as before</span></button></div>
+<p class="tip">You can also send your own pattern: any small image (PNG or SVG, about 100&times;100 px, light lines on a transparent background) and it will be turned into a tiled background.</p></div>
+<script>
+const b=document.body;document.querySelectorAll('.p').forEach(x=>x.addEventListener('click',()=>{b.dataset.pattern=x.dataset.p;document.querySelectorAll('.p').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
+</script></body></html>

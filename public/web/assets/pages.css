@@ -1,0 +1,50 @@
+/* level picker */
+.picker{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.pick{--k:#fff;cursor:pointer;font:inherit;color:#fff;text-align:center;border-radius:22px;padding:18px 10px;border:2px solid color-mix(in srgb,var(--k) 55%,transparent);background:color-mix(in srgb,var(--k) 16%,#06382c);transition:.2s}
+.pick:hover{transform:translateY(-4px)}
+.pick .orb{width:58px;height:58px;border-radius:50%;margin:0 auto 8px;background:radial-gradient(circle at 32% 30%,#fff9,var(--k) 55%,color-mix(in srgb,var(--k) 45%,#000))}
+.pick b{display:block;font-weight:900;font-size:1.1rem}
+.pick small{opacity:.85;font-weight:700}
+.pick[aria-pressed="true"]{background:color-mix(in srgb,var(--k) 38%,#06382c);border-color:#fff;box-shadow:0 0 30px color-mix(in srgb,var(--k) 75%,transparent)}
+
+/* detail panel */
+.panel{margin-top:30px;border-radius:32px;border:2px solid color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#06382c),#06382c 60%);padding:28px;box-shadow:0 0 44px color-mix(in srgb,var(--c) 30%,transparent)}
+.phead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.phead h2{margin:0}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{padding:6px 14px;border-radius:999px;font-weight:900;font-size:.85rem;background:var(--c);color:#06231b}
+.badge.line{background:transparent;border:2px solid var(--c);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tab{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:800;color:#fff;background:rgba(255,255,255,.1)}
+.tab:hover{background:rgba(255,255,255,.18)}
+.tab[aria-selected="true"]{background:var(--c);color:#06231b;box-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+.pane{display:none}.pane.on{display:block}
+.pane p.note{color:var(--muted);font-size:.9rem;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;position:relative}
+.card b{display:block;color:#fff;font-weight:900;margin-bottom:4px}
+.card span{color:var(--muted);font-size:.92rem}
+.card .lock{position:absolute;right:14px;top:12px;font-size:1.1rem}
+.card .st{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.78rem;background:rgba(255,255,255,.14);color:#fff}
+.card .st.free{background:var(--c);color:#06231b}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag2{padding:10px 18px;border-radius:999px;font-weight:800;background:color-mix(in srgb,var(--c) 28%,#06382c);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);color:#fff}
+.say{list-style:none;display:grid;gap:12px}
+.say li{background:rgba(255,255,255,.07);border-left:6px solid var(--c);border-radius:14px;padding:14px 18px;font-weight:800;color:#fff}
+
+/* quiz */
+.quiz{max-width:640px}
+.qbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hs{background:var(--gold);color:#06231b;font-weight:900;border-radius:999px;padding:6px 16px}
+.prog{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.qtext{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;cursor:pointer;color:#fff;font-weight:800;font-size:1.05rem;padding:14px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07)}
+.opt:hover:not(:disabled){border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.opt.ok{background:#1f9d55;border-color:#7dffb0}
+.opt.no{background:#b3263a;border-color:#ff9aa8}
+.result{text-align:center;padding:10px 0}
+.result .big2{font-size:3rem;font-weight:900;color:var(--gold)}
+@media(max-width:960px){.picker{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.panel{padding:20px}}
+@media(max-width:560px){.picker .pick:last-child{grid-column:1/-1}}

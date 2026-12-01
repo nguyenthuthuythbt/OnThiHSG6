@@ -1,0 +1,8 @@
+// Trình duyệt KHÔNG truy cập Storage trực tiếp: mọi đọc/ghi đi qua máy chủ (Admin SDK bỏ qua rules)
+// hoặc qua "link có chữ ký" ngắn hạn do máy chủ cấp. Vì vậy từ chối tất cả.
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

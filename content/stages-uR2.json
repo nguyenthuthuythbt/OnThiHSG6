@@ -1,0 +1,35 @@
+{
+ "unit": "Review Units 4, 5, 6",
+ "lessons": [
+  [
+   "r2s1.html",
+   "Review 4–6 – Stage 1 · Clues & multiple choice",
+   "Stage 1",
+   "grammar"
+  ],
+  [
+   "r2s2.html",
+   "Review 4–6 – Stage 2 · Verbs & articles",
+   "Stage 2",
+   "grammar"
+  ],
+  [
+   "r2s3.html",
+   "Review 4–6 – Stage 3 · Mistakes, story & choices",
+   "Stage 3",
+   "grammar"
+  ],
+  [
+   "r2s4.html",
+   "Review 4–6 – Stage 4 · Rewrite, rearrange, match",
+   "Stage 4",
+   "grammar"
+  ],
+  [
+   "r2test.html",
+   "Review 4–6 – Unit Test · Review 4–6 Test",
+   "Unit Test",
+   "grammar"
+  ]
+ ]
+}

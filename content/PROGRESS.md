@@ -1,0 +1,7 @@
+# Tiến độ dựng sách (cập nhật liên tục)
+Cách làm từ Unit 4 trở đi: `scripts/ulib.py` (thư viện) + `scripts/build-unitN.py` / `build-reviewK.py` → `python3 scripts/build-unitN.py` → nạp `node scripts/add-pages.mjs content/stages-uN.json` (TEACHER_USER=gv.demo TEACHER_PASSWORD=demo1234 BASE=http://localhost:3000, source tools/env.sh) → chạy bộ giải `scripts/qa-solver.js` (chép tạm thành public/web/hsg6/_solver.js, XÓA sau khi xong).
+Trang sách = chỉ số PDF (trang 41 = index 41). Mục lục: U1 4, U2 13, U3 25, R1 33, U4 41, U5 55, U6 65, R2 78, U7 83, U8 103, U9 112, R3 119, U10 124, U11 136, U12 143, R4 155, U13 157, U14 169, U15 174, R5 180, Đề 1–5: 187,191,196,200,204.
+Đã xong + nạp + bộ giải qua: U1–U15, Review 1–3 (r1), Review 4–6 (r2), Review 7–9 (r3), Review 10–12 (r4), Review 13–15 (r5), Đề 1–5 (d1–d5, build-de12.py + build-de345.py).
+Quy ước: ô trống hợp nhiều đáp án → liệt kê trong B([...]); từ "w" của dạng fix phải viết thường (ulib tự hạ chữ thường); bài viết tự do/vẽ tranh (Ex viết thư, email, viết về bản thân) KHÔNG làm vì không chấm tự động.
+Chỗ chưa chắc (đáp án do Claude tự quyết, sách không có đáp án): U4 Ex6 tr.47 bỏ; U4 Ex7 chỉ lấy câu 3,4,7,10; U5/U6 một số câu fix chấp nhận nhiều cách; U6 Ex2 câu 3 và 8; U7 Ex2 tr.101 câu 7 bỏ; U7 Ex3/4 tr.101–102 chỉ lấy các câu có đáp án rõ.
+Chạy script bằng: python3 -c "exec(compile(open('scripts/build-unitN.py',encoding='utf-8').read(),'x','exec'))" nếu python3 file.py báo lỗi UTF-8.

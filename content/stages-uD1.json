@@ -1,0 +1,29 @@
+{
+ "unit": "Bộ đề: Đề 1",
+ "lessons": [
+  [
+   "d1s1.html",
+   "Đề 1 – Phần 1 · Phonetics",
+   "Phần 1",
+   "grammar"
+  ],
+  [
+   "d1s2.html",
+   "Đề 1 – Phần 2 · Vocabulary & Grammar",
+   "Phần 2",
+   "grammar"
+  ],
+  [
+   "d1s3.html",
+   "Đề 1 – Phần 3 · Reading",
+   "Phần 3",
+   "grammar"
+  ],
+  [
+   "d1s4.html",
+   "Đề 1 – Phần 4 · Writing",
+   "Phần 4",
+   "grammar"
+  ]
+ ]
+}

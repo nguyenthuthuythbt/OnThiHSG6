@@ -1,0 +1,27 @@
+{
+ "lessons": [
+  {
+   "title": "Unit 2 – Writing: About yourself (Past Simple)",
+   "kind": "writing",
+   "grade": 5,
+   "book": "Ôn thi HSG vào lớp 6",
+   "unit": "Unit 2: Past Simple and Past Continuous",
+   "lessonName": "Writing",
+   "skills": [
+    "writing"
+   ],
+   "level": "A2",
+   "content": {
+    "prompt": "Use the structures and time expressions below to write complete and meaningful sentences about yourself.\nWhen S + was/were … · yesterday · last night · a month ago · last weekend · in the past · last summer · last winter · in … · … ago\nExamples: Last summer, I visited my grandparents in the countryside and helped them in the garden. When I was in grade 4, I joined a football club at school.",
+    "minWords": 30,
+    "level": "A2",
+    "mustCover": [
+     "Use the past simple",
+     "Use at least 3 of the time expressions above",
+     "Write complete sentences about yourself"
+    ],
+    "auto": true
+   }
+  }
+ ]
+}

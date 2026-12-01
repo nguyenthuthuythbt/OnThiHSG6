@@ -1,0 +1,39 @@
+{
+  "name": "tieng-anh-cung-co-thuy-hsg6",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/list-ohmin.mjs",
+    "dev": "next dev -p 3000",
+    "prebuild": "node scripts/list-ohmin.mjs",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "emulators": "npx -y firebase-tools@15.37.0 emulators:start --only auth,firestore --project demo-tienganh",
+    "seed": "node scripts/seed.mjs",
+    "test": "npx -y firebase-tools@15.37.0 emulators:exec --only auth,firestore --project demo-tienganh \"node e2e/run.mjs\"",
+    "cors": "node scripts/set-cors.mjs",
+    "emulators:storage": "npx -y firebase-tools@15.37.0 emulators:start --only auth,firestore,storage --project demo-tienganh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "jwks-rsa": {
+      "jose": "4.15.9"
+    }
+  }
+}

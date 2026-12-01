@@ -1,0 +1,199 @@
+{
+ "title": "Thử thách nói 21 ngày cùng Ohmin",
+ "weeks": [
+  "Tuần 1 (ngày 1–7): Mở giọng và âm cơ bản",
+  "Tuần 2 (ngày 8–14): Câu giao tiếp hằng ngày",
+  "Tuần 3 (ngày 15–21): Nói tự tin và so sánh trước/sau"
+ ],
+ "days": [
+  {
+   "n": 1,
+   "weekday": "T2",
+   "date": "30/11",
+   "title": "Giới thiệu",
+   "task": "ghi âm 20 giây tự giới thiệu bằng tiếng Anh, cất file để so với ngày 21.",
+   "line": "Hi! I'm Ohmin. Let's learn English together for twenty-one days!",
+   "caption": ""
+  },
+  {
+   "n": 2,
+   "weekday": "T3",
+   "date": "01/12",
+   "title": "Âm cuối",
+   "task": "đọc to good, cats, walked, nói rõ âm cuối, ghi âm nghe lại.",
+   "line": "",
+   "caption": "Người Việt hay \"nuốt\" âm cuối. Hôm nay đọc to 3 từ rồi comment XONG."
+  },
+  {
+   "n": 3,
+   "weekday": "T4",
+   "date": "02/12",
+   "title": "Đừng chỉ nói \"I'm fine\"",
+   "task": "nói 3 cách trả lời \"How are you?\" ngoài \"I'm fine\".",
+   "line": "",
+   "caption": "Hôm nay thay \"I'm fine\" bằng 3 cách khác. Ghi âm và comment XONG."
+  },
+  {
+   "n": 4,
+   "weekday": "T5",
+   "date": "03/12",
+   "title": "Âm \"th\"",
+   "task": "đọc think, three, thank you, đặt lưỡi giữa răng.",
+   "line": "",
+   "caption": "Âm \"th\" không phải \"t\" hay \"s\". Thử 3 từ, ghi âm, comment XONG."
+  },
+  {
+   "n": 5,
+   "weekday": "T6",
+   "date": "04/12",
+   "title": "Trọng âm từ",
+   "task": "đọc banana, computer, tomorrow với trọng âm đúng (ba-NA-na, com-PU-ter, to-MOR-row).",
+   "line": "",
+   "caption": "Vỗ tay đúng chỗ nhấn. Đọc 3 từ, ghi âm, comment XONG."
+  },
+  {
+   "n": 6,
+   "weekday": "T7",
+   "date": "05/12",
+   "title": "Lên giọng, xuống giọng",
+   "task": "đọc \"Nice to meet you.\" vui vẻ và \"Really?\" lên giọng cuối câu.",
+   "line": "",
+   "caption": "Giọng nói có nhạc. Thử 2 câu, ghi âm, comment XONG."
+  },
+  {
+   "n": 7,
+   "weekday": "CN",
+   "date": "06/12",
+   "title": "Tổng kết tuần 1",
+   "task": "ghi âm lại 20 giây tự giới thiệu như ngày 1, nghe so sánh.",
+   "line": "",
+   "caption": "Tuần 1 xong. Ghi âm lại phần giới thiệu và so với ngày 1. Comment XONG."
+  },
+  {
+   "n": 8,
+   "weekday": "T2",
+   "date": "07/12",
+   "title": "Giới thiệu bản thân 3 câu",
+   "task": "nói tên, công việc, sở thích trong 3 câu.",
+   "line": "",
+   "caption": "Tên, nghề, sở thích: chỉ 3 câu. Ghi âm, comment XONG."
+  },
+  {
+   "n": 9,
+   "weekday": "T3",
+   "date": "08/12",
+   "title": "Số 13 và 30",
+   "task": "đọc thirteen/thirty, fourteen/forty, rồi nói giá \"It's fifteen dollars\".",
+   "line": "",
+   "caption": "Nghe và nói đúng 13 và 30. Đọc 4 cặp số, ghi âm, comment XONG."
+  },
+  {
+   "n": 10,
+   "weekday": "T4",
+   "date": "09/12",
+   "title": "Hỏi lại lịch sự",
+   "task": "luyện \"Sorry, could you say that again?\" và \"Could you speak more slowly?\".",
+   "line": "",
+   "caption": "Hỏi lại không xấu. Nói 2 câu này to và rõ, comment XONG."
+  },
+  {
+   "n": 11,
+   "weekday": "T5",
+   "date": "10/12",
+   "title": "Nối âm",
+   "task": "đọc \"Can I have a cup of coffee?\" liền mạch, nối âm (cuh-pof).",
+   "line": "",
+   "caption": "Nói liền mạch như dòng nước. Ghi âm câu này, comment XONG."
+  },
+  {
+   "n": 12,
+   "weekday": "T6",
+   "date": "11/12",
+   "title": "Cảm ơn và xin lỗi",
+   "task": "nói 3 cách cảm ơn và 3 cách xin lỗi khác nhau.",
+   "line": "",
+   "caption": "Cảm ơn và xin lỗi đừng chỉ \"thanks, sorry\". Thử 2 câu, comment XONG."
+  },
+  {
+   "n": 13,
+   "weekday": "T7",
+   "date": "12/12",
+   "title": "Tả xung quanh",
+   "task": "nhìn quanh nhà và nói 5 câu \"I can see…\".",
+   "line": "",
+   "caption": "Nhìn quanh và nói 5 câu. Ghi âm, comment XONG."
+  },
+  {
+   "n": 14,
+   "weekday": "CN",
+   "date": "13/12",
+   "title": "Tổng kết tuần 2",
+   "task": "nhắc lại 3 câu bạn thích nhất trong tuần 2 và ghi âm.",
+   "line": "",
+   "caption": "Chọn 3 câu bạn thích nhất, ghi âm. Comment XONG."
+  },
+  {
+   "n": 15,
+   "weekday": "T2",
+   "date": "14/12",
+   "title": "Âm -ed",
+   "task": "đọc walked, played, wanted (3 cách đọc -ed) và kể 1 việc hôm qua.",
+   "line": "",
+   "caption": "Kể 1 việc hôm qua, chú ý âm -ed. Ghi âm, comment XONG."
+  },
+  {
+   "n": 16,
+   "weekday": "T3",
+   "date": "15/12",
+   "title": "Nêu ý kiến",
+   "task": "nói \"I think… because…\" về món ăn yêu thích.",
+   "line": "",
+   "caption": "Nêu ý kiến + lý do. Ghi âm 1 câu \"I think… because…\", comment XONG."
+  },
+  {
+   "n": 17,
+   "weekday": "T4",
+   "date": "16/12",
+   "title": "Câu líu lưỡi",
+   "task": "đọc chậm \"She sells seashells by the seashore\", rồi nhanh dần.",
+   "line": "",
+   "caption": "Đọc chậm rồi nhanh dần. Ghi âm, comment XONG."
+  },
+  {
+   "n": 18,
+   "weekday": "T5",
+   "date": "17/12",
+   "title": "Chào hỏi cuối tuần",
+   "task": "luyện hỏi và trả lời \"How was your weekend?\".",
+   "line": "",
+   "caption": "Hỏi và trả lời 2 câu về cuối tuần. Ghi âm, comment XONG."
+  },
+  {
+   "n": 19,
+   "weekday": "T6",
+   "date": "18/12",
+   "title": "Mục tiêu một câu (ngày nhẹ)",
+   "task": "nói 1 câu mục tiêu \"I want to speak English more confidently.\" (ngày trùng khai giảng nên chỉ 1 câu).",
+   "line": "",
+   "caption": "Ngày nhẹ: chỉ 1 câu mục tiêu của bạn. Ghi âm, comment XONG."
+  },
+  {
+   "n": 20,
+   "weekday": "T7",
+   "date": "19/12",
+   "title": "Nói 1 phút",
+   "task": "ghi âm khoảng 1 phút giới thiệu và kể về bản thân.",
+   "line": "",
+   "caption": "Nói 1 phút về bạn, không cần hoàn hảo. Ghi âm, comment XONG."
+  },
+  {
+   "n": 21,
+   "weekday": "CN",
+   "date": "20/12",
+   "title": "So sánh trước/sau",
+   "task": "nghe lại ghi âm ngày 1 và ngày 21, đăng cảm nhận.",
+   "line": "",
+   "caption": "Nghe lại ngày 1 và ngày 21. Bạn thấy gì khác? Comment chia sẻ."
+  }
+ ]
+}
