@@ -158,3 +158,11 @@ select.menu{max-width:100%}
 @media(max-width:560px){.owl img{width:54px;height:54px;border-width:3px}}
 
 @media(max-width:560px){.top{padding-right:150px}}
+
+/* đầu bài: hàng trên = nhãn + tên bài; hàng dưới = sao điểm + loa */
+.top{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:12px;row-gap:10px}
+.top .badge{grid-area:1/1}
+.top .ttl{grid-area:1/2/2/4;order:0;flex:none;min-width:0}
+.top .stars{grid-area:2/1;justify-self:start;display:inline-flex;align-items:center;min-height:38px}
+.top .mute{grid-area:2/2;justify-self:start}
+@media(max-width:560px){.top .ttl{order:0;flex-basis:auto}}
