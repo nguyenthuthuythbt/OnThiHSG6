@@ -9,7 +9,7 @@ body{font-family:"Arial Rounded MT Bold","Nunito","Trebuchet MS","Segoe UI",syst
 @keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
 #app{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:10px 12px 110px}
 /* thanh trên */
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;border-radius:24px;padding:12px 16px;min-height:110px;border:4px solid var(--cream);box-shadow:0 6px 0 rgba(0,0,0,.25);background:linear-gradient(rgba(2,18,64,.10),rgba(2,18,64,.25)),url(owls.jpg?v=2) right center/auto 100% no-repeat,linear-gradient(100deg,#0a3fa8,#05297f)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;border-radius:24px;padding:12px 16px;min-height:110px;border:4px solid var(--cream);box-shadow:0 6px 0 rgba(0,0,0,.25);background:linear-gradient(rgba(2,18,64,0),rgba(2,18,64,0)),linear-gradient(100deg,#0a3fa8,#05297f)}
 .badge{background:var(--p);color:var(--pt);border-radius:14px;padding:2px 12px;font-size:17px;box-shadow:0 3px 0 var(--pd)}
 .ttl{font-size:23px;flex:1;min-width:140px;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 .stars{background:#fff1bf;border:3px solid var(--sun);border-radius:999px;padding:0 12px;font-size:19px}
@@ -152,3 +152,6 @@ select.menu{max-width:100%}
 @media(max-width:560px){.rad.big{grid-template-columns:1fr}}
 .rad.inl{display:inline-flex;flex-wrap:wrap;gap:8px;margin:4px 6px;vertical-align:middle}
 .rad.inl .rb.wide{font-size:18px;min-height:40px;padding:5px 12px}
+
+.top::after{content:"";order:99;flex:none;width:84px;height:84px;margin-left:auto;border-radius:50%;border:4px solid #ffc83d;background:url(owl-mid.jpg?v=1) center/cover;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+@media(max-width:560px){.top::after{width:64px;height:64px}}
