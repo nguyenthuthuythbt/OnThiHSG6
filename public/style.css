@@ -139,3 +139,17 @@ body:not(.teacher){min-height:100vh;background-attachment:fixed;background-repea
 body:not(.teacher) .wrap>p,body:not(.teacher) textarea{font-size:19px}
 
 .hl{color:#d6336c;font-weight:900;text-decoration:underline;text-decoration-thickness:2px}
+
+/* ===== Giao diện HỌC SINH: nền xanh dương đậm như trang chủ (ghi đè lên phần trên) ===== */
+body:not(.teacher){color:#EAF4FF;background:radial-gradient(700px 480px at 8% 6%,rgba(24,196,242,.30),transparent 70%),radial-gradient(800px 560px at 96% 40%,rgba(10,99,224,.45),transparent 70%),linear-gradient(180deg,#05297f 0%,#031a5c 55%,#021240 100%);background-attachment:fixed}
+body:not(.teacher) .top{background:linear-gradient(100deg,#021240,#05297f)}
+body:not(.teacher) h1,body:not(.teacher) h2,body:not(.teacher) h3{color:#fff}
+body:not(.teacher) h2{color:#FFD646}
+body:not(.teacher) .empty,body:not(.teacher) .mu{color:#B9D0F5}
+body:not(.teacher) .card,body:not(.teacher) .q,body:not(.teacher) .form,body:not(.teacher) .tw,body:not(.teacher) table,body:not(.teacher) .modal>div{color:#10264F}
+body:not(.teacher) .card h1,body:not(.teacher) .card h2,body:not(.teacher) .card h3,body:not(.teacher) .q h2,body:not(.teacher) .q h3,body:not(.teacher) .form h2,body:not(.teacher) .form h3,body:not(.teacher) .modal h2,body:not(.teacher) .modal h3{color:#081F54}
+body:not(.teacher) .card .empty,body:not(.teacher) .card .mu,body:not(.teacher) .q .mu,body:not(.teacher) .form .mu,body:not(.teacher) .modal .mu,body:not(.teacher) .tw .mu{color:#5A6C8F}
+body:not(.teacher) .card,body:not(.teacher) .q{box-shadow:0 8px 20px rgba(2,18,64,.35)}
+body:not(.teacher) .opt,body:not(.teacher) .tabs button,body:not(.teacher) input,body:not(.teacher) select,body:not(.teacher) textarea{border-color:#C9DCF5}
+body:not(.teacher) .opt{background:#fff}
+body:not(.teacher) .bar{background:#C9DCF5}
