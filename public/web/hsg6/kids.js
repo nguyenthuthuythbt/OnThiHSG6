@@ -77,10 +77,14 @@
       const wrong = [...new Set(Object.keys(subs).filter(k => !subs[k]).map(k => cats[k]))];
       if (spec.pass != null) stage.append(el("div", { class: "card" }, el("h2", null, totalScore >= spec.pass ? "✅ Passed! · Đạt rồi!" : "💪 Almost there · Sắp đạt rồi"), wrong.length ? el("div", null, "Review these stages · Ôn lại các chặng: ", wrong.map(w => el("b", { class: "hl", style: "margin-right:10px" }, w))) : el("div", null, "No mistakes! · Không sai câu nào!")));
       /* mở trực tiếp trên web (không nhúng trong app): có nút sang chặng kế tiếp */
-      if (!new URLSearchParams(location.search).get("po")) fetch("flow.json").then(r => r.json()).then(F => {
+      if (!new URLSearchParams(location.search).get("po")) {
+        const ratio = totalMax ? totalScore / totalMax : 1;   // chặng chỉ có lý thuyết (không có điểm) → mở thẳng
+        if (ratio < 0.7) { stage.append(el("div", { class: "endnav" }, el("div", { class: "vi" }, "Em đạt " + Math.round(ratio * 100) + "% · cần từ 70% để sang chặng sau. Xem lại đáp án đúng ở trên rồi làm lại nhé! (Điểm gửi cô là điểm lần làm đầu.)"), el("button", { class: "btn go", onclick: () => location.reload() }, "↻ Try again · Làm lại chặng"))); return; }
+      fetch("flow.json").then(r => r.json()).then(F => {
         const nx = F[location.pathname.split("/").pop()]; if (!nx) return;
         stage.append(el("div", { class: "endnav" }, el("a", { class: "btn go", href: nx === "HOME" ? "/web/index.html#lo-trinh" : nx }, nx === "HOME" ? "🏠 Back to roadmap · Về lộ trình" : "Next stage ➜ · Sang chặng tiếp")));
       }).catch(() => {});
+      }
     }
 
     /* ======== các loại bước ======== */
