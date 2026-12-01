@@ -182,3 +182,8 @@ select.menu{max-width:100%}
 .top .stars{grid-area:3/1;font-size:clamp(14px,1.9vw,19px);min-height:30px}
 .top .mute{grid-area:3/2;width:32px;height:32px;font-size:16px}
 @media(max-width:560px){.top{padding-right:14px}.top .ttl{font-size:17px}.top .stars{min-height:38px}.top .mute{width:38px;height:38px}}
+/* chữ tên bài to hơn (xuống dòng thoải mái), sao + loa dồn xuống đáy dải */
+.top{grid-template-rows:auto auto 1fr}
+.top .ttl{font-size:clamp(20px,3.3vw,31px);line-height:1.15;padding:6px 14px}
+.top .stars,.top .mute{align-self:end}
+@media(max-width:560px){.top{grid-template-rows:auto auto auto}.top .ttl{font-size:22px}.top .stars,.top .mute{align-self:center}}
