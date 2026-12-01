@@ -142,3 +142,11 @@ select.menu{max-width:100%}
 .fb b.hl{font-size:1.05em}
 
 .fb{overflow:auto;font-size:18px}
+
+/* đáp án bấm thẳng: nút lớn có chữ (câu chọn A B C D của Đề thi) */
+.rad.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 0;width:100%}
+.rb.wide{width:auto;height:auto;min-height:48px;border-radius:16px;padding:8px 14px;text-align:left;font-size:20px;line-height:1.3;border-width:3px}
+.rb.wide .hl{font-size:1.05em}
+.rb.wide.on{background:#fff4c2;border-color:#f59f00;color:#1b1b1b}
+.rb.wide.good{background:#e5f9ee;border-color:var(--ok);color:#12602f}.rb.wide.bad{background:#ffe9ee;border-color:var(--bad);color:#8a1c33}
+@media(max-width:560px){.rad.big{grid-template-columns:1fr}}

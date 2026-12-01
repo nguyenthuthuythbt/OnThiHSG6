@@ -63,3 +63,23 @@ def finish(n,unit_title,stages,T,pass_=16,prefix=None,label=None,word="Stage"):
         meta.append([s["file"],f"{label} – {nm} · {s['title']}",nm,"grammar"])
     json.dump({"unit":unit_title,"lessons":meta},open(f"content/stages-u{n}.json","w"),ensure_ascii=False,indent=1)
     print(f"{label}:",len(st),"pages;",sum(len(s['steps']) for s in st),"steps")
+
+# ---- Câu phát âm / trọng âm (Đề thi): phần GẠCH CHÂN hiện đỏ đậm gạch chân, mỗi lựa chọn một nút A B C D ----
+PH_MARK={
+ ("fetches","reduces","goes","loses"):["fetch**es**","reduc**es**","go**es**","los**es**"],
+ ("chaos","toothache","watch","archaeology"):["**ch**aos","tooth**ach**e","wat**ch**","ar**ch**aeology"],
+ ("station","intersection","suggestion","invitation"):["sta**ti**on","interse**cti**on","sugges**ti**on","invita**ti**on"],
+ ("aged","sacred","laughed","dogged"):["ag**ed**","sacr**ed**","laugh**ed**","dogg**ed**"],
+ ("tips","lifts","speaks","trains"):["tip**s**","lift**s**","speak**s**","train**s**"],
+ ("basketball","blonde","climb","behind"):["**b**asketball","**b**londe","clim**b**","**b**ehind"],
+ ("study","lunch","subject","push"):["st**u**dy","l**u**nch","s**u**bject","p**u**sh"],
+ ("bought","sought","drought","fought"):["b**ough**t","s**ough**t","dr**ough**t","f**ough**t"],
+}
+def phq(n,stem,opts,a):
+    """Trả về bố cục 3 dòng cho câu phát âm/trọng âm, hoặc None nếu không phải loại này."""
+    if "main stress" in stem:
+        q="Which word has a different stress? · Từ nào có trọng âm khác?"; words=list(opts)
+    elif "pronounced differently" in stem and tuple(opts) in PH_MARK:
+        q="Which underlined part is said differently? · Phần gạch chân nào đọc khác?"; words=PH_MARK[tuple(opts)]
+    else: return None
+    return [[f"Question {n}. {q}"],[{"rad":[f"{'ABCD'[i]}. {w}" for i,w in enumerate(words)],"a":a,"big":True}]]

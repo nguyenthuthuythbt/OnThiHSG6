@@ -1,7 +1,10 @@
 # Bộ đề thi: Đề 1 và Đề 2 (sách trang 187–195). Mỗi đề chia 4 phần.
 import sys; sys.path.insert(0,"scripts")
 from ulib import *
-def Qm(n,stem,opts,a): return [[f"Question {n}. {stem}"],[{"menu":[f"{'ABCD'[i]}. {o}" for i,o in enumerate(opts)],"a":a}]]
+def Qm(n,stem,opts,a):
+    r=phq(n,stem,opts,a)
+    if r: return r
+    return [[f"Question {n}. {stem}"],[{"rad":[f"{'ABCD'[i]}. {o}" for i,o in enumerate(opts)],"a":a,"big":True}]]
 def W(n,stem,pre,ans,post="."): return [[f"Question {n}. {stem}"],["→ "+pre+" ",B(ans),post]]
 def part(label,name,items,instr,tid,vi):
     return exl(label,instr,tid,items,0,len(items),vi=vi)

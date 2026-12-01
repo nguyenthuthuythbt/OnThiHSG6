@@ -1,7 +1,10 @@
 # Bộ đề thi: Đề 3, 4, 5 (sách trang 196–208)
 import sys; sys.path.insert(0,"scripts")
 from ulib import *
-def Qm(n,stem,opts,a): return [[f"Question {n}. {stem}"],[{"menu":[f"{'ABCD'[i]}. {o}" for i,o in enumerate(opts)],"a":a}]]
+def Qm(n,stem,opts,a):
+    r=phq(n,stem,opts,a)
+    if r: return r
+    return [[f"Question {n}. {stem}"],[{"rad":[f"{'ABCD'[i]}. {o}" for i,o in enumerate(opts)],"a":a,"big":True}]]
 def W(n,stem,pre,ans,post="."): return [[f"Question {n}. {stem}"],["→ "+pre+" ",B(ans),post]]
 INTRO=lambda t:teach(t,"Làm bài như thi thật: đọc kỹ rồi chọn. Điểm chính thức là lần làm đầu.","Let's take the test! · Làm bài nào!","<div class='tip'>📝 Đề thi vào THCS Chất lượng cao. Làm từng phần, mỗi phần là một chặng.</div>")
 def stages(P,V,R,Wr,n,intro):

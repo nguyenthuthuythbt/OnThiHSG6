@@ -142,7 +142,7 @@
       function seg(parts) {
         const wrap = el("span", { class: "line" });
         parts.forEach(p => {
-          if (typeof p === "string") { wrap.append(p); return; }
+          if (typeof p === "string") { wrap.append(...rich(p)); return; }
           if (p.in) {
             const cell = el("span", { class: "cell" }); if (p.n != null) cell.append(el("span", { class: "bn" }, p.n + ")"), " ");
             const inp = el("input", { type: "text", class: "blank", autocomplete: "off", autocapitalize: "off", spellcheck: "false", size: Math.max(6, Math.min(16, Math.max(...p.in.map(x => x.length)) + 2)) }), ans = el("span", { class: "ans" });
@@ -157,10 +157,10 @@
             bank.append(...chips); wrap.append(zone, ans, el("span", { class: "dbk" }, bank));
             slots.push({ done: () => val >= 0, ok: () => val === p.a, mark(ok) { zone.classList.toggle("good", ok); zone.classList.toggle("bad", !ok); ans.textContent = ok ? "" : " → " + p.sel[p.a]; }, reset() { if (val >= 0) chips[val].classList.remove("used"); val = -1; zone.textContent = "……"; zone.classList.remove("full", "good", "bad"); ans.textContent = ""; }, lock(v) { zone.classList.toggle("lock", v); }, text: () => val < 0 ? "" : p.sel[val] });
           } else if (p.rad) {            // chọn 1 trong vài nút nhỏ (ví dụ R / I / B)
-            let val = -1; const row = el("span", { class: "rad" }), ans = el("span", { class: "ans" });
-            p.rad.forEach((o, i) => { const b = el("button", { type: "button", class: "rb", onclick: () => { if (b.disabled) return; val = i;[...row.children].forEach((x, j) => x.classList.toggle("on", j === i)); SND.pop(); } }, o); row.append(b); });
+            let val = -1; const row = el("span", { class: "rad" + (p.big ? " big" : "") }), ans = el("span", { class: "ans" });
+            p.rad.forEach((o, i) => { const b = el("button", { type: "button", class: "rb" + (p.big ? " wide" : ""), onclick: () => { if (b.disabled) return; val = i;[...row.children].forEach((x, j) => x.classList.toggle("on", j === i)); SND.pop(); } }, ...rich(o)); row.append(b); });
             wrap.append(row, ans);
-            slots.push({ done: () => val >= 0, ok: () => val === p.a, mark(ok) { [...row.children].forEach((x, j) => { x.classList.remove("good", "bad"); if (j === val) x.classList.add(ok ? "good" : "bad"); }); ans.textContent = ok ? "" : " → " + p.rad[p.a]; }, reset() { val = -1;[...row.children].forEach(x => x.classList.remove("on", "good", "bad")); ans.textContent = ""; }, lock(v) { [...row.children].forEach(x => x.disabled = v); }, text: () => val < 0 ? "" : p.rad[val] });
+            slots.push({ done: () => val >= 0, ok: () => val === p.a, mark(ok) { [...row.children].forEach((x, j) => { x.classList.remove("good", "bad"); if (j === val) x.classList.add(ok ? "good" : "bad"); }); ans.textContent = ok ? "" : " → " + p.rad[p.a].replace(/\*\*/g, ""); }, reset() { val = -1;[...row.children].forEach(x => x.classList.remove("on", "good", "bad")); ans.textContent = ""; }, lock(v) { [...row.children].forEach(x => x.disabled = v); }, text: () => val < 0 ? "" : p.rad[val].replace(/\*\*/g, "") });
           } else if (p.menu) {           // danh sách thả xuống (đáp án dài)
             const sl = el("select", { class: "blank menu" }, el("option", { value: "" }, "Choose · Chọn…"), p.menu.map((o, i) => el("option", { value: i }, o))), ans = el("div", { class: "ans" });
             wrap.append(p.lab ? el("b", { class: "hint" }, p.lab + " ") : "", sl, ans);
