@@ -168,7 +168,10 @@ select.menu{max-width:100%}
 @media(max-width:560px){.top .ttl{order:0;flex-basis:auto}}
 
 .endnav{text-align:center;margin:16px 0 8px}.endnav a.btn{display:inline-block;text-decoration:none}
-/* Dải cú: dùng nguyên ảnh của cô, không viền, không nền xanh; tên bài nằm trong khung riêng cho nổi */
-.top{background:url(owls7.webp?v=11) center/cover no-repeat #6a4029;border:0;box-shadow:none;padding:14px 18px;min-height:clamp(150px,23vw,200px);align-content:start}
-.top .ttl{justify-self:start;background:rgba(8,18,52,.9);border:2px solid #ff4fb8;border-radius:14px;padding:6px 16px;box-shadow:0 0 14px rgba(255,45,155,.55)}
-@media(max-width:560px){.top{padding-right:18px}}
+/* Dải cú: hiện TRỌN ảnh của cô (không phóng/cắt); chữ nằm ở vùng nền thư viện bên trái, không che cú */
+.top{background:url(owls7.webp?v=11) 0 0/100% 100% no-repeat #06235f;border:0;box-shadow:none;aspect-ratio:1500/346;min-height:0;padding:1.6% 2% 1.6% 2%;padding-right:62%;align-content:start;row-gap:6px}
+.top .ttl{justify-self:start;font-size:clamp(15px,2.3vw,21px);line-height:1.2;color:#ffd23f;background:#06235f;border:2px solid #ffc83d;border-radius:12px;padding:5px 12px;box-shadow:0 2px 8px rgba(0,0,0,.45);text-shadow:none}
+@media(max-width:560px){
+  .top{aspect-ratio:auto;background:url(owls7.webp?v=11) 0 0/100% auto no-repeat #06235f;padding:calc(23vw + 8px) 14px 12px 14px;padding-right:14px}
+  .top .ttl{font-size:17px}
+}
