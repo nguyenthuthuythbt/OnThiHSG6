@@ -56,6 +56,20 @@ R("GET", "/api/me", ALL, async c => {
   return { user: publicUser(c.user!), className: cl?.name ?? "", aiEnabled: process.env.AI_ENABLED === "true" };
 });
 
+// ---------- Khóa/mở bài trên trang chủ (cô bấm, cả lớp thấy) ----------
+const LOCK_KEY = /^(u([1-9]|1[0-5])|r[1-5]|d[1-5])$/;
+R("GET", "/api/locks", undefined, async () => {
+  const d = (await db.collection("settings").doc("locks").get()).data() as Doc | undefined;
+  return { locked: Object.keys(d?.keys || {}).filter(k => d!.keys[k] && LOCK_KEY.test(k)) };
+});
+R("POST", "/api/t/locks", T, async c => {
+  const key = clean(c.body.key, 8), on = !!c.body.locked;
+  if (!LOCK_KEY.test(key)) throw new ApiError(400, "Mã bài không đúng.");
+  await db.collection("settings").doc("locks").set({ keys: { [key]: on }, at: nowIso() }, { merge: true });
+  await audit(c.user!.id, on ? "lock_lesson" : "unlock_lesson", { key });
+  return { ok: true, key, locked: on };
+});
+
 // ---------- Học sinh ----------
 const card = (L: Doc) => ({ id: L.id, title: L.title, program: L.program, grade: L.grade ?? null, book: L.book, unit: L.unit, lessonName: L.lessonName, level: L.level ?? null, skills: L.skills, kind: L.kind, sample: !!L.sample, scoreType: L.scoreType });
 
