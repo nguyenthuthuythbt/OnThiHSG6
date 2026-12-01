@@ -166,3 +166,5 @@ select.menu{max-width:100%}
 .top .stars{grid-area:2/1;justify-self:start;display:inline-flex;align-items:center;min-height:38px}
 .top .mute{grid-area:2/2;justify-self:start}
 @media(max-width:560px){.top .ttl{order:0;flex-basis:auto}}
+
+.endnav{text-align:center;margin:16px 0 8px}.endnav a.btn{display:inline-block;text-decoration:none}

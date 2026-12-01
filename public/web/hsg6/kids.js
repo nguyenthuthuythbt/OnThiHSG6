@@ -76,6 +76,11 @@
         totalMax ? el("div", { class: "result perfect" }, "Score: " + totalScore + " / " + totalMax) : "", el("div", { class: "vi" }, spec.endNote || "Em đã hoàn thành chặng này. Chuyển sang chặng tiếp theo trong danh sách bài nhé!")));
       const wrong = [...new Set(Object.keys(subs).filter(k => !subs[k]).map(k => cats[k]))];
       if (spec.pass != null) stage.append(el("div", { class: "card" }, el("h2", null, totalScore >= spec.pass ? "✅ Passed! · Đạt rồi!" : "💪 Almost there · Sắp đạt rồi"), wrong.length ? el("div", null, "Review these stages · Ôn lại các chặng: ", wrong.map(w => el("b", { class: "hl", style: "margin-right:10px" }, w))) : el("div", null, "No mistakes! · Không sai câu nào!")));
+      /* mở trực tiếp trên web (không nhúng trong app): có nút sang chặng kế tiếp */
+      if (!new URLSearchParams(location.search).get("po")) fetch("flow.json").then(r => r.json()).then(F => {
+        const nx = F[location.pathname.split("/").pop()]; if (!nx) return;
+        stage.append(el("div", { class: "endnav" }, el("a", { class: "btn go", href: nx === "HOME" ? "/web/index.html#lo-trinh" : nx }, nx === "HOME" ? "🏠 Back to roadmap · Về lộ trình" : "Next stage ➜ · Sang chặng tiếp")));
+      }).catch(() => {});
     }
 
     /* ======== các loại bước ======== */
