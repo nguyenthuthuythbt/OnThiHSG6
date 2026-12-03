@@ -427,7 +427,7 @@ R("GET", "/api/t/assignments", T, async c => {
   const out: Doc[] = [];
   for (const ids of chunks([...mine.keys()], 30)) for (const d of (await db.collection("assignments").where("classId", "in", ids).get()).docs) {
     const A = { id: d.id, ...d.data() } as Doc, L = (await getDoc("lessons", A.lessonId))!;
-    out.push({ ...A, className: mine.get(A.classId)!.name, lessonTitle: L.title, program: L.program, latestVersion: L.latestVersion, newerVersion: L.latestVersion > A.version });
+    out.push({ ...A, className: mine.get(A.classId)!.name, lessonTitle: L.title, unit: L.unit || "", program: L.program, latestVersion: L.latestVersion, newerVersion: L.latestVersion > A.version });
   }
   out.sort((a, b) => (a.dueAt < b.dueAt ? 1 : -1));
   return { assignments: out };
@@ -457,6 +457,27 @@ R("POST", "/api/t/assignments/<aid>/update-version", T, async (c, p) => {
   A.version = L.publishedVersion;                                 // chỉ ảnh hưởng LƯỢT MỚI; lượt đã bắt đầu giữ bản cũ
   await db.collection("assignments").doc(A.id).set(A); await audit(c.user!.id, "assignment_update_version", { assignmentId: A.id, version: A.version });
   return { assignment: A };
+});
+// Gia hạn bài đã giao (kể cả bài đã hết hạn).
+R("POST", "/api/t/assignments/<aid>/extend", T, async (c, p) => {
+  const A = await getDoc("assignments", p.aid), cls = await S.teacherClasses(c.user!);
+  if (!A || !cls.some(k => k.id === A.classId)) throw new ApiError(404, "Không thấy bài giao.");
+  let due: string;
+  try { due = nowIso(parseIso(c.body.dueAt)); } catch { throw new ApiError(400, "Thời gian không hợp lệ."); }
+  if (due <= A.opensAt) throw new ApiError(400, "Hạn nộp phải sau giờ mở.");
+  const patch = { dueAt: due, allowLate: "allowLate" in c.body ? !!c.body.allowLate : !!A.allowLate };
+  await db.collection("assignments").doc(A.id).update(patch); await audit(c.user!.id, "assignment_extend", { assignmentId: A.id, ...patch });
+  return { ok: true, ...patch };
+});
+// Xóa bài giao cùng các lượt làm của học sinh trong bài đó.
+R("POST", "/api/t/assignments/<aid>/delete", T, async (c, p) => {
+  const A = await getDoc("assignments", p.aid), cls = await S.teacherClasses(c.user!);
+  if (!A || !cls.some(k => k.id === A.classId)) throw new ApiError(404, "Không thấy bài giao.");
+  const atts = (await db.collection("attempts").where("assignmentId", "==", A.id).get()).docs;
+  for (const d of atts) await d.ref.delete();
+  await db.collection("assignments").doc(A.id).delete();
+  await audit(c.user!.id, "delete_assignment", { assignmentId: A.id, title: A.title, attempts: atts.length });
+  return { ok: true, attempts: atts.length };
 });
 
 const filt = (q: Record<string, string>) => Object.fromEntries(["classId", "grade", "studentId", "assignmentId", "program", "skill", "from", "to", "method"].map(k => [k, q[k] ?? ""]));

@@ -172,3 +172,20 @@ test("Học với Ohmin: 21 ngày, tiến độ riêng từng học sinh, giáo 
   assert.equal((await new Client().call("GET", "/api/s/ohmin")).s, 401);
   await a.call("POST", "/api/s/ohmin/done", { day: 2, done: false });
 });
+
+test("gia hạn và xóa bài giao: đúng quyền, bài hết hạn mở lại được", async () => {
+  const t = await new Client().login("gv.demo"), other = await new Client().login("gv.khac"), s = await new Client().login("hs05");
+  const lessonId = (await t.call("GET", "/api/t/lessons")).j.lessons.find(l => l.status === "published" && l.kind === "quiz").id;
+  const A = (await t.call("POST", "/api/t/assignments", { lessonId, classId: "cls_6a7", title: "Hết hạn - gia hạn", opensAt: "2020-01-01T08:00", dueAt: "2020-01-02T08:00" })).j.assignment;
+  assert.equal((await s.call("POST", "/api/attempts/start", { assignmentId: A.id })).s, 403);
+  const body = { dueAt: "2099-01-01T10:00" };
+  assert.equal((await other.call("POST", `/api/t/assignments/${A.id}/extend`, body)).s, 404);
+  assert.equal((await s.call("POST", `/api/t/assignments/${A.id}/extend`, body)).s, 403);
+  assert.equal((await t.call("POST", `/api/t/assignments/${A.id}/extend`, { dueAt: "2019-01-01T08:00" })).s, 400);
+  assert.equal((await t.call("POST", `/api/t/assignments/${A.id}/extend`, body)).s, 200);
+  assert.equal((await s.call("POST", "/api/attempts/start", { assignmentId: A.id })).s, 200);
+  assert.equal((await other.call("POST", `/api/t/assignments/${A.id}/delete`)).s, 404);
+  assert.equal((await s.call("POST", `/api/t/assignments/${A.id}/delete`)).s, 403);
+  assert.equal((await t.call("POST", `/api/t/assignments/${A.id}/delete`)).s, 200);
+  assert.ok(!(await s.call("GET", "/api/s/assignments")).j.assignments.some(a => a.id === A.id));
+});

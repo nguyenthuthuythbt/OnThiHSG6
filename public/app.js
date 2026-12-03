@@ -547,6 +547,34 @@ async function editor(id) {
       try { if (lesson) await api("PUT", "/api/t/lessons/" + id, { ...meta, content: c }); else await api("POST", "/api/t/lessons", { ...meta, kind: k, content: c }); m.remove(); toast("Đã lưu nháp. Hãy xem thử rồi xuất bản."); viewLessons(); } catch (e) { toast(e.message, true); } } }, "Lưu nháp"), h("button", { class: "btn sec", onclick: () => m.remove() }, "Đóng"))]);
 }
 
+/* Gia hạn / xóa bài đã giao: một bài hoặc cả Unit của một lớp */
+async function eachAsg(list, path, body, doneText) {
+  let n = 0;
+  try { for (const a of list) { await api("POST", `/api/t/assignments/${a.id}/${path}`, body); n++; } toast(doneText + (list.length > 1 ? ": " + n + " phần" : "")); }
+  catch (e) { toast((n ? "Mới làm được " + n + "/" + list.length + " phần rồi bị lỗi: " : "") + e.message, true); }
+  viewAssign();
+}
+function extendAsg(list, name) {
+  const due = h("input", { type: "datetime-local", value: vnInput(new Date(Date.now() + 3 * 864e5)) }), late = h("input", { type: "checkbox", checked: list.every(a => a.allowLate) });
+  const m = modal([h("h3", null, "Gia hạn " + name), h("label", null, "Hạn nộp mới"), due, h("label", null, h("span", null, late, " Cho phép nộp muộn")),
+    h("p", { class: "row" }, h("button", { class: "btn", onclick: () => { if (!due.value) return toast("Cô chọn hạn nộp", true); m.remove(); eachAsg(list, "extend", { dueAt: toIso(due.value), allowLate: late.checked }, "Đã gia hạn"); } }, "Lưu hạn mới"), h("button", { class: "btn sec", onclick: () => m.remove() }, "Hủy"))]);
+}
+function deleteAsg(list, name) {
+  if (!confirm("Xóa " + name + "?\nBài giao" + (list.length > 1 ? " (" + list.length + " phần)" : "") + " cùng mọi lượt làm và điểm của học sinh trong đó sẽ mất, KHÔNG khôi phục được.")) return;
+  eachAsg(list, "delete", {}, "Đã xóa");
+}
+function unitBar(assignments) {
+  const g = new Map();
+  for (const a of assignments) if (a.unit) { const k = a.className + " · " + a.unit; if (!g.has(k)) g.set(k, []); g.get(k).push(a); }
+  const keys = [...g].filter(([, l]) => l.length > 1).map(([k]) => k).sort((x, y) => x.localeCompare(y, "vi", { numeric: true }));
+  if (!keys.length) return h("div");   // nằm thẳng trong replaceChildren nên không được trả null
+  const sel = h("select", { style: "max-width:100%" }, keys.map(k => h("option", { value: k }, k + " (" + g.get(k).length + " phần)")));
+  const name = () => "cả Unit “" + sel.value + "”";
+  return h("div", { class: "row", style: "margin-bottom:10px;align-items:center;flex-wrap:wrap" }, h("b", null, "Làm cả Unit:"), sel,
+    h("button", { class: "btn sec sm", onclick: () => extendAsg(g.get(sel.value), name()) }, "Gia hạn cả Unit"),
+    h("button", { class: "btn danger sm", onclick: () => deleteAsg(g.get(sel.value), name()) }, "Xóa cả Unit"));
+}
+
 async function viewAssign() {
   shell("#/t/assign", [h("h1", null, "Giao bài"), h("div", { id: "as" }, loading())]);
   try {
@@ -563,7 +591,7 @@ async function viewAssign() {
       h("div", { class: "card" }, h("h3", null, "Giao bài mới"), h("label", null, "Bài (chỉ bài đã xuất bản)"), pub.length ? les : h("p", { class: "err" }, "Chưa có bài nào được xuất bản. Cô vào ", h("a", { href: "#/t/lessons" }, "Kho bài"), ", tạo bài mới (hoặc bấm “Xuất bản” ở bài đã có), rồi quay lại đây để giao."), h("label", null, "Lớp"), cls, stuBox, h("label", null, "Tiêu đề"), ttl, h("div", { class: "row" }, h("div", null, h("label", null, "Mở lúc (giờ VN)"), open), h("div", null, h("label", null, "Hạn nộp (giờ VN)"), due), h("div", null, h("label", null, "Số lượt nộp (0 = không giới hạn)"), mx)),
         h("label", null, h("span", null, late, " Cho phép nộp muộn (lưu giờ thật, gắn nhãn)")), h("label", null, "Phản hồi sau khi nộp"), fb,
         h("p", null, h("button", { class: "btn", onclick: async e => { const btn = e.currentTarget; btn.disabled = true; let done = 0; try { const cl = classes.find(x => x.id === cls.value), picked0 = cl.students.filter(s => checks[s.id] && checks[s.id].checked).map(s => s.id); const picked = picked0.length === cl.students.length ? [] : picked0; if (!pub.length) throw new Error("Chưa có bài nào được xuất bản. Cô vào Kho bài để tạo và xuất bản bài trước."); const parts = les.value.startsWith("unit:") ? wholes.find(([k]) => "unit:" + k === les.value)[1] : null; for (const l of parts || [null]) { await api("POST", "/api/t/assignments", { lessonId: l ? l.id : les.value, classId: cls.value, title: l ? (ttl.value ? ttl.value + " · " + l.title : l.title) : ttl.value, studentIds: picked, opensAt: toIso(open.value), dueAt: toIso(due.value), maxAttempts: +mx.value, allowLate: late.checked, feedback: fb.value }); done++; } toast(parts ? "Đã giao cả Unit: " + done + " phần" : "Đã giao bài"); viewAssign(); } catch (e) { toast((done ? "Mới giao được " + done + " phần rồi bị lỗi: " : "") + e.message, true); btn.disabled = false; if (done) viewAssign(); } } }, "Giao bài"))),
-      h("h2", null, "Bài đã giao"), h("div", { class: "tw" }, h("table", null, h("thead", null, h("tr", null, ["Bài giao", "Lớp", "HS", "Hạn", "Lượt", "Bản", ""].map(x => h("th", null, x)))), h("tbody", null, assignments.map(a => h("tr", null, h("td", null, a.title), h("td", null, a.className), h("td", null, a.assignedTo.length), h("td", null, fmt(a.dueAt) + (a.allowLate ? " (cho nộp muộn)" : "")), h("td", null, a.maxAttempts || "∞"), h("td", null, a.version), h("td", null, a.newerVersion && h("button", { class: "btn sec sm", onclick: async () => { await api("POST", `/api/t/assignments/${a.id}/update-version`); toast("Lượt mới sẽ dùng bản mới"); viewAssign(); } }, "Dùng bản đang xuất bản"))))))));
+      h("h2", null, "Bài đã giao"), unitBar(assignments), h("div", { class: "tw" }, h("table", null, h("thead", null, h("tr", null, ["Bài giao", "Lớp", "HS", "Hạn", "Lượt", "Bản", "Thao tác"].map(x => h("th", null, x)))), h("tbody", null, assignments.map(a => h("tr", null, h("td", null, a.title), h("td", null, a.className), h("td", null, a.assignedTo.length), h("td", null, fmt(a.dueAt) + (a.allowLate ? " (cho nộp muộn)" : "")), h("td", null, a.maxAttempts || "∞"), h("td", null, a.version), h("td", null, a.newerVersion && h("button", { class: "btn sec sm", onclick: async () => { await api("POST", `/api/t/assignments/${a.id}/update-version`); toast("Lượt mới sẽ dùng bản mới"); viewAssign(); } }, "Dùng bản đang xuất bản"), " ", h("button", { class: "btn sec sm", onclick: () => extendAsg([a], "“" + a.title + "”") }, "Gia hạn"), " ", h("button", { class: "btn danger sm", onclick: () => deleteAsg([a], "“" + a.title + "”") }, "Xóa"))))))));
   } catch (e) { document.getElementById("as").replaceChildren(failed(e, viewAssign)); }
 }
 
