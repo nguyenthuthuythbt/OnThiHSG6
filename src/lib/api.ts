@@ -88,7 +88,7 @@ R("GET", "/api/s/assignments", ["student"], async c => {
       state: subs.length ? "submitted" : atts.length ? "in_progress" : "not_started", canStart: left !== 0 && (!overdue || A.allowLate), late: !!(subs.length && subs.at(-1)!.late),
       result: last && A.feedback !== "none" ? { score: last.score ?? null, max: last.max, gradeState: last.gradeState, scoreType: last.scoreType } : null, pending: !!(last && last.gradeState === "pending") });
   }
-  out.sort((a, b) => (a.dueAt < b.dueAt ? -1 : 1));
+  out.sort((a, b) => (a.dueAt < b.dueAt ? -1 : a.dueAt > b.dueAt ? 1 : String(a.title).localeCompare(String(b.title), "vi", { numeric: true })));   // cùng hạn: Stage 1, 2, 3… rồi Unit Test
   return { assignments: out };
 });
 R("GET", "/api/s/catalog", ALL, async c => {
