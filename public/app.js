@@ -177,10 +177,10 @@ async function viewHome() {
       const st = a.state === "submitted" ? h("span", { class: "chip ok" }, "Submitted" + (a.late ? " (late)" : "")) : a.state === "in_progress" ? h("span", { class: "chip warn" }, "In progress") : h("span", { class: "chip" }, "Not started");
       const r = a.result;
       return h("div", { class: "card" }, h("h3", null, a.title), h("div", null, chips(a.lesson), st, a.overdue && a.state !== "submitted" && h("span", { class: "chip bad" }, "Overdue")),
-        h("p", { class: "mu" }, "Due: " + fmt(a.dueAt) + (a.maxAttempts ? ` · ${a.attemptsLeft}/${a.maxAttempts} tries left` : " · unlimited tries") + (a.overdue && a.allowLate ? " · late work accepted" : "")),
+        h("p", { class: "mu" }, "Due: " + fmt(a.dueAt) + (a.resume ? " · you can come back until the deadline" : a.maxAttempts ? ` · ${a.attemptsLeft}/${a.maxAttempts} tries left` : " · unlimited tries") + (a.overdue && a.allowLate ? " · late work accepted" : "")),
         a.pending && h("p", null, "⏳ Submitted. Waiting for marking."),
         r && r.gradeState === "graded" && h("p", null, h("b", null, `Score: ${r.score}/${r.max}`), r.scoreType === "practice" ? " (practice score)" : ""),
-        a.state === "submitted" && h("button", { class: "btn sec sm", style: "margin-right:8px", onclick: () => modal([rankPanel(a.id)]) }, "🏅 My rank"), a.canStart ? h("button", { class: "btn", onclick: () => startAssigned(a.id) }, a.state === "submitted" ? "Try again" : "Start") : h("button", { class: "btn", disabled: true }, a.overdue ? "Closed" : "No tries left"));
+        a.state === "submitted" && h("button", { class: "btn sec sm", style: "margin-right:8px", onclick: () => modal([rankPanel(a.id)]) }, "🏅 My rank"), a.canStart ? h("button", { class: "btn", onclick: () => startAssigned(a.id) }, a.resume && a.state !== "not_started" ? "Continue" : a.state === "submitted" ? "Try again" : "Start") : h("button", { class: "btn", disabled: true }, a.overdue ? "Closed" : "No tries left"));
     })));
   } catch (e) { document.getElementById("list").replaceChildren(failed(e, viewHome)); }
 }

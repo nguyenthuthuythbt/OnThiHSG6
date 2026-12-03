@@ -14,6 +14,11 @@ const lessonVer = (L: Doc, n: number) => {
   return v;
 };
 
+// Bài tương tác (game / trang ngoài có cầu nối điểm): vào lại cùng MỘT lượt, không tốn thêm lượt, điểm được cộng dồn.
+export const resumable = (L: Doc | null | undefined, ver: number): boolean => {
+  const v = L?.versions?.[String(ver)];
+  return L?.kind === "html_game" ? v?.integration === "postmessage" : L?.kind === "external" && !!v?.content?.bridge;
+};
 export async function startAttempt(u: Doc, o: { assignmentId?: string; lessonId?: string; previewVersion?: number }, now = new Date()): Promise<Doc> {
   const nowS = nowIso(now);
   let A: Doc | null = null, L: Doc | null, ver: number, mode: string;
@@ -28,6 +33,10 @@ export async function startAttempt(u: Doc, o: { assignmentId?: string; lessonId?
     if (nowS < A.opensAt) throw new ApiError(403, "Bài chưa mở.");
     if (nowS > A.dueAt && !A.allowLate) throw new ApiError(403, "Bài đã quá hạn.");
     const mine = (await db.collection("attempts").where("assignmentId", "==", A.id).where("userId", "==", u.id).get()).docs.map(d => ({ id: d.id, ...d.data() } as Doc));
+    if (resumable(await getDoc("lessons", A.lessonId), A.version)) {   // mở lại đúng lượt đầu tiên để giữ điểm lần đầu
+      const prev = mine.filter(a => !a.preview).sort((x, y) => (x.startedAt < y.startedAt ? -1 : 1))[0];
+      if (prev) return prev;
+    }
     const done = mine.filter(a => a.status === "submitted").length;
     if (A.maxAttempts && done >= A.maxAttempts) throw new ApiError(403, `Em đã dùng hết ${A.maxAttempts} lượt nộp.`);
     const open = mine.find(a => a.status === "in_progress" && !a.preview);
@@ -153,11 +162,13 @@ export async function addGameEvent(u: Doc, aid: string, ev: Doc, now = new Date(
       answers: String(ev.answers || "").slice(0, 1500), at: nowS, late: isLate(A, nowS) };
     a.events[sid] = e;
     // điểm lượt = tổng điểm tốt nhất mỗi nhiệm vụ/mức; là "Điểm luyện tập" (game tự chấm trong trình duyệt)
+    const firstOnly = String(L.versions?.[String(a.version)]?.content?.url || "").includes("/web/hsg6/");
     const best = new Map<string, Doc>();
     for (const x of Object.values(a.events) as Doc[]) {
       if (x.level === "R") continue;   // lần sửa lại sau khi xem đáp án: chỉ lưu để cô xem, không tính vào điểm
       const k = x.taskId + "|" + x.level, r = x.max ? x.score / x.max : 0, cur = best.get(k);
-      if (!cur || r >= (cur.max ? cur.score / cur.max : 0)) best.set(k, x);
+      // Bài ôn thi HSG: điểm = lần làm ĐẦU của mỗi phần (mở lại làm tiếp thì phần đã làm không được nâng điểm). Game khác: lấy lần tốt nhất.
+      if (!cur || (firstOnly ? x.at < cur.at : r >= (cur.max ? cur.score / cur.max : 0))) best.set(k, x);
     }
     const b = [...best.values()];
     const sub = { submitId: "game", score: b.reduce((t, x) => t + x.score, 0), max: b.reduce((t, x) => t + x.max, 0), gradeState: "graded", scoreType: "practice", tasks: b.length, at: nowS, late: b.some(x => x.late) };

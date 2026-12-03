@@ -189,3 +189,23 @@ test("gia hạn và xóa bài giao: đúng quyền, bài hết hạn mở lại 
   assert.equal((await t.call("POST", `/api/t/assignments/${A.id}/delete`)).s, 200);
   assert.ok(!(await s.call("GET", "/api/s/assignments")).j.assignments.some(a => a.id === A.id));
 });
+
+test("bài ôn HSG: vào lại cùng một lượt, điểm giữ lần làm đầu", async () => {
+  const t = await new Client().login("gv.demo"), s = await new Client().login("hs05");
+  const L = (await t.call("POST", "/api/t/lessons/link", { title: "HSG thử vào lại", url: "http://localhost:3000/web/hsg6/s1.html", skill: "grammar", bridge: true })).j.lesson;
+  const A = (await t.call("POST", "/api/t/assignments", { lessonId: L.id, classId: "cls_6a7", title: "HSG vào lại", dueAt: "2099-01-01T10:00", maxAttempts: 1 })).j.assignment;
+  const start = async () => (await s.call("POST", "/api/attempts/start", { assignmentId: A.id }));
+  const first = await start(); assert.equal(first.s, 200);
+  const id = first.j.attempt.id;
+  const send = (submitId, taskId, score) => s.call("POST", `/api/attempts/${id}/events`, { submitId, taskId, level: "A", score, max: 10 });
+  assert.equal((await send("e1", "T1", 4)).s, 200);
+  const again = await start(); assert.equal(again.s, 200); assert.equal(again.j.attempt.id, id);      // thoát ra vào lại: đúng lượt cũ
+  await new Promise(r => setTimeout(r, 1100));
+  assert.equal((await send("e2", "T1", 10)).s, 200);                                                 // làm lại phần 1: không nâng điểm
+  assert.equal((await send("e3", "T2", 8)).s, 200);                                                  // làm tiếp phần 2: được cộng
+  const row = (await t.call("GET", "/api/t/report?assignmentId=" + A.id)).j.rows.find(x => x.attemptId);
+  assert.equal(row.score, 12); assert.equal(row.max, 20);
+  const mine = (await s.call("GET", "/api/s/assignments")).j.assignments.find(a => a.id === A.id);
+  assert.equal(mine.canStart, true); assert.equal(mine.resume, true);
+  await t.call("POST", `/api/t/assignments/${A.id}/delete`);
+});

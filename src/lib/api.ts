@@ -84,8 +84,9 @@ R("GET", "/api/s/assignments", ["student"], async c => {
     const subs = atts.filter(a => a.status === "submitted").sort((x, y) => (x.lastSubmitAt < y.lastSubmitAt ? -1 : 1));
     const last = subs.length ? subs[subs.length - 1].submissions.at(-1) : null;
     const left = A.maxAttempts ? Math.max(0, A.maxAttempts - subs.length) : null, overdue = nowS > A.dueAt;
-    out.push({ id: A.id, title: A.title, dueAt: A.dueAt, overdue, allowLate: A.allowLate, maxAttempts: A.maxAttempts, attemptsLeft: left, lesson: card(lessons.get(A.lessonId)!),
-      state: subs.length ? "submitted" : atts.length ? "in_progress" : "not_started", canStart: left !== 0 && (!overdue || A.allowLate), late: !!(subs.length && subs.at(-1)!.late),
+    const resume = S.resumable(lessons.get(A.lessonId), A.version);   // bài tương tác: vào lại làm tiếp, không tốn thêm lượt
+    out.push({ resume, id: A.id, title: A.title, dueAt: A.dueAt, overdue, allowLate: A.allowLate, maxAttempts: A.maxAttempts, attemptsLeft: left, lesson: card(lessons.get(A.lessonId)!),
+      state: subs.length ? "submitted" : atts.length ? "in_progress" : "not_started", canStart: (left !== 0 || (resume && atts.length > 0)) && (!overdue || A.allowLate), late: !!(subs.length && subs.at(-1)!.late),
       result: last && A.feedback !== "none" ? { score: last.score ?? null, max: last.max, gradeState: last.gradeState, scoreType: last.scoreType } : null, pending: !!(last && last.gradeState === "pending") });
   }
   out.sort((a, b) => (a.dueAt < b.dueAt ? -1 : a.dueAt > b.dueAt ? 1 : String(a.title).localeCompare(String(b.title), "vi", { numeric: true })));   // cùng hạn: Stage 1, 2, 3… rồi Unit Test
